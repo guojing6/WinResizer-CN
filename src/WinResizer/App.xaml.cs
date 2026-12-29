@@ -32,7 +32,7 @@ public partial class App : Application
         if (_singleInstance is null)
         {
             MessageBox.Show(
-                "WinResizer already running.",
+                "WinResizer 已在运行。",
                 "WinResizer",
                 MessageBoxButton.OK,
                 MessageBoxImage.Information);
@@ -52,7 +52,7 @@ public partial class App : Application
         }
         catch (Exception exception)
         {
-            PortableLog.Append($"Windows startup path repair failed: {exception}");
+            PortableLog.Append($"Windows 启动项路径修复失败：{exception}");
         }
 
         if (!TryLoadPortableConfiguration())
@@ -74,9 +74,9 @@ public partial class App : Application
         }
         catch (Exception exception)
         {
-            PortableLog.Append($"WPF host startup failed: {exception}");
+            PortableLog.Append($"WPF 宿主启动失败：{exception}");
             MessageBox.Show(
-                "WinResizer could not start its runtime. Check WinResizer.error.log for details.",
+                "WinResizer 无法启动运行时。详情请查看 WinResizer.error.log。",
                 "WinResizer",
                 MessageBoxButton.OK,
                 MessageBoxImage.Error);
@@ -105,25 +105,25 @@ public partial class App : Application
         catch (ConfigurationReadException exception)
         {
             return TryRecoverConfiguration(
-                $"Configuration could not be read from {ConfigFactory.ConfigPath}. Defaults were restored.",
+                $"无法从 {ConfigFactory.ConfigPath} 读取配置。已恢复默认配置。",
                 exception);
         }
         catch (JsonReaderException exception)
         {
             return TryRecoverConfiguration(
-                $"Configuration at {ConfigFactory.ConfigPath} contains invalid JSON. Defaults were restored.",
+                $"位于 {ConfigFactory.ConfigPath} 的配置包含无效的 JSON。已恢复默认配置。",
                 exception);
         }
         catch (JsonSerializationException exception)
         {
             return TryRecoverConfiguration(
-                $"Configuration at {ConfigFactory.ConfigPath} contains invalid data. Defaults were restored.",
+                $"位于 {ConfigFactory.ConfigPath} 的配置包含无效数据。已恢复默认配置。",
                 exception);
         }
         catch (Exception exception)
         {
             return TryRecoverConfiguration(
-                $"Configuration at {ConfigFactory.ConfigPath} could not be loaded. Defaults were restored.",
+                $"无法加载位于 {ConfigFactory.ConfigPath} 的配置。已恢复默认配置。",
                 exception);
         }
     }
@@ -136,19 +136,19 @@ public partial class App : Application
             ConfigFactory.Save();
             if (backupPath is not null)
             {
-                message += $" Original configuration backed up to: {backupPath}";
+                message += $" 原配置已备份到：{backupPath}";
             }
 
-            PortableLog.Append($"{message}{Environment.NewLine}Exception: {originalException}");
+            PortableLog.Append($"{message}{Environment.NewLine}异常：{originalException}");
             MessageBox.Show(message, "WinResizer", MessageBoxButton.OK, MessageBoxImage.Warning);
             return true;
         }
         catch (ConfigurationPersistenceException recoveryException)
         {
             PortableLog.Append(
-                $"Configuration recovery failed.{Environment.NewLine}" +
-                $"Original exception: {originalException}{Environment.NewLine}" +
-                $"Recovery exception: {recoveryException}");
+                $"配置恢复失败。{Environment.NewLine}" +
+                $"原始异常：{originalException}{Environment.NewLine}" +
+                $"恢复异常：{recoveryException}");
             ShowConfigurationWriteFailure(recoveryException);
             return false;
         }
@@ -157,10 +157,10 @@ public partial class App : Application
     private static void ShowConfigurationWriteFailure(Exception exception)
     {
         var message =
-            $"WinResizer cannot write its configuration beside the executable:{Environment.NewLine}" +
+            $"WinResizer 无法将配置写入可执行文件所在目录：{Environment.NewLine}" +
             $"{ConfigFactory.ConfigPath}{Environment.NewLine}{Environment.NewLine}" +
-            "Move the program to a writable folder or fix the folder permissions.";
-        PortableLog.Append($"{message}{Environment.NewLine}Exception: {exception}");
+            "请将程序移动到可写文件夹，或修复文件夹权限。";
+        PortableLog.Append($"{message}{Environment.NewLine}异常：{exception}");
         MessageBox.Show(message, "WinResizer", MessageBoxButton.OK, MessageBoxImage.Error);
     }
 
@@ -219,7 +219,7 @@ public partial class App : Application
         }
         catch (Exception exception)
         {
-            PortableLog.Append($"Tray cleanup failed: {exception}");
+            PortableLog.Append($"托盘清理失败：{exception}");
         }
 
         var runtime = _runtime;
@@ -230,7 +230,7 @@ public partial class App : Application
         }
         catch (Exception exception)
         {
-            PortableLog.Append($"Runtime cleanup failed: {exception}");
+            PortableLog.Append($"运行时清理失败：{exception}");
         }
 
         var settings = _settings;
@@ -241,7 +241,7 @@ public partial class App : Application
         }
         catch (Exception exception)
         {
-            PortableLog.Append($"Settings cleanup failed: {exception}");
+            PortableLog.Append($"设置窗口清理失败：{exception}");
         }
 
         DetachErrorHandlers();
@@ -253,7 +253,7 @@ public partial class App : Application
         }
         catch (Exception exception)
         {
-            PortableLog.Append($"Single-instance cleanup failed: {exception}");
+            PortableLog.Append($"单实例清理失败：{exception}");
         }
     }
 
@@ -318,7 +318,7 @@ public partial class App : Application
         if (showMessage)
         {
             MessageBox.Show(
-                "An error occurred. Check WinResizer.error.log for more details.",
+                "发生错误。详情请查看 WinResizer.error.log。",
                 "WinResizer",
                 MessageBoxButton.OK,
                 MessageBoxImage.Error);

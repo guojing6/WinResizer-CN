@@ -19,7 +19,7 @@ public partial class ProfilesView : UserControl
 
     private void NewProfile_Click(object sender, RoutedEventArgs e)
     {
-        var dialog = CreateNameDialog("New Profile", "Enter new profile name:");
+        var dialog = CreateNameDialog("新建配置方案", "请输入新的配置方案名称：");
         if (dialog.ShowDialog() == true)
         {
             RunOperation(
@@ -28,7 +28,7 @@ public partial class ProfilesView : UserControl
                     ViewModel!.AddProfile(dialog.ProfileName);
                     return true;
                 },
-                "Profile could not be added.");
+                "无法添加配置方案。");
         }
     }
 
@@ -54,7 +54,7 @@ public partial class ProfilesView : UserControl
 
         if (!RunOperation(
                 () => ViewModel.SwitchProfile(profile),
-                "Profile could not be switched."))
+                "无法切换配置方案。"))
         {
             checkBox.SetCurrentValue(ToggleButton.IsCheckedProperty, profile.IsActive);
         }
@@ -66,7 +66,7 @@ public partial class ProfilesView : UserControl
         {
             RunOperation(
                 () => ViewModel!.RemoveProfile(profile),
-                "The active or last profile cannot be removed.");
+                "无法移除当前配置方案或最后一个配置方案。");
         }
     }
 
@@ -90,7 +90,7 @@ public partial class ProfilesView : UserControl
     {
         RunOperation(
             () => ViewModel!.RenameProfile(profile, profileName),
-            "Profile could not be renamed.");
+            "无法重命名配置方案。");
     }
 
     private void ProfilesGrid_PreparingCellForEdit(object sender, DataGridPreparingCellForEditEventArgs e)
@@ -154,16 +154,16 @@ public partial class ProfilesView : UserControl
         }
         catch (InvalidOperationException exception)
         {
-            PortableLog.Append($"Profile operation failed: {exception}");
+            PortableLog.Append($"配置方案操作失败：{exception}");
             ViewModel.Refresh();
             ShowError(failureMessage);
             return false;
         }
         catch (IOException exception)
         {
-            PortableLog.Append($"Profile operation failed: {exception}");
+            PortableLog.Append($"配置方案操作失败：{exception}");
             ViewModel.Refresh();
-            ShowError("The profile changed in memory, but the portable configuration could not be saved.");
+            ShowError("配置方案已在内存中更改，但无法保存便携配置。");
             return false;
         }
     }

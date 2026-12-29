@@ -140,7 +140,7 @@ public sealed class AutoResizeCoordinator : IDisposable
         }
         catch (Exception exception)
         {
-            _log($"Auto resize failed for window {identity.Handle} (PID {identity.ProcessId}): {exception}");
+            _log($"自动调整窗口 {identity.Handle}（PID {identity.ProcessId}）失败：{exception}");
         }
         finally
         {

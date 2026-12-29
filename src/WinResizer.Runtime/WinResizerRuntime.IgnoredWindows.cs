@@ -101,7 +101,7 @@ public sealed partial class WinResizerRuntime
 
     private void MutateIgnoredWindows(Action mutate, Action rollback)
     {
-        if (_ignoredWindowMutationInProgress) throw new InvalidOperationException("An Ignored Windows mutation is already in progress.");
+        if (_ignoredWindowMutationInProgress) throw new InvalidOperationException("已有忽略窗口变更正在进行中。");
         var list = ConfigFactory.Profiles.IgnoredWindows;
         var raiseEvents = list.RaiseListChangedEvents;
         _ignoredWindowMutationInProgress = true;
@@ -138,10 +138,10 @@ public sealed partial class WinResizerRuntime
     private IgnoredWindowRule GetRequiredIgnoredWindow(string token)
     {
         ThrowIfNotRunning();
-        if (string.IsNullOrWhiteSpace(token)) throw new ArgumentException("An ignored-window token is required.", nameof(token));
+        if (string.IsNullOrWhiteSpace(token)) throw new ArgumentException("必须提供忽略窗口令牌。", nameof(token));
         ReconcileIgnoredWindowTokens();
         return _ignoredWindowTokens.FirstOrDefault(pair => pair.Value == token).Key
-            ?? throw new ArgumentException("The ignored-window token is stale or unknown.", nameof(token));
+            ?? throw new ArgumentException("该忽略窗口令牌已失效或未知。", nameof(token));
     }
 
     private static void ValidateIgnoredString(string value, string parameter)
@@ -187,7 +187,7 @@ public sealed partial class WinResizerRuntime
     private void RaiseIgnoredWindowsChanged()
     {
         try { IgnoredWindowsChanged?.Invoke(this, EventArgs.Empty); }
-        catch (Exception exception) { _log($"IgnoredWindowsChanged handler failed: {exception}"); }
+        catch (Exception exception) { _log($"IgnoredWindowsChanged 事件处理程序失败：{exception}"); }
     }
 
     private sealed class IgnoredRuleReferenceComparer : IEqualityComparer<IgnoredWindowRule>

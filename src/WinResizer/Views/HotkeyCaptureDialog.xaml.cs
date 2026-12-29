@@ -28,10 +28,10 @@ public partial class HotkeyCaptureDialog : Window
         InitializeComponent();
         _allowClear = allowClear;
         ClearButton.Visibility = allowClear ? Visibility.Visible : Visibility.Collapsed;
-        ActionText.Text = $"Set {actionName} key";
+        ActionText.Text = $"设置“{actionName}”的快捷键";
         CurrentKeyText.Text = string.IsNullOrWhiteSpace(currentKey)
-            ? "Waiting for input…"
-            : $"Current: {currentKey}";
+            ? "等待输入…"
+            : $"当前：{currentKey}";
 
         _globalHook.KeyDown += HookOnKeyDown;
         _globalHook.KeyUp += HookOnKeyUp;
@@ -55,7 +55,7 @@ public partial class HotkeyCaptureDialog : Window
             _pressedKeys.Clear();
             MessageBox.Show(
                 this,
-                $"The keyboard recorder could not be started.\n\n{exception.Message}",
+                $"无法启动键盘录制器。\n\n{exception.Message}",
                 "WinResizer",
                 MessageBoxButton.OK,
                 MessageBoxImage.Error);
@@ -130,7 +130,7 @@ public partial class HotkeyCaptureDialog : Window
         if (!_capturedHotkey.IsValid())
         {
             _capturedHotkey.Clear();
-            CurrentKeyText.Text = "Waiting for input…";
+            CurrentKeyText.Text = "等待输入…";
             return;
         }
 

@@ -67,7 +67,7 @@ public sealed class IgnoredWindowsViewModel : IDisposable
             nameof(IgnoredWindowRowViewModel.Process) => _runtime.UpdateIgnoredWindowProcess(row.IgnoredWindowToken, text),
             nameof(IgnoredWindowRowViewModel.Class) => _runtime.UpdateIgnoredWindowClass(row.IgnoredWindowToken, text),
             nameof(IgnoredWindowRowViewModel.Title) => _runtime.UpdateIgnoredWindowTitle(row.IgnoredWindowToken, text),
-            _ => throw new ArgumentException("Unknown ignored-window text field.", nameof(field)),
+            _ => throw new ArgumentException("未知的忽略窗口文本字段。", nameof(field)),
         });
 
     public void SetActive(IgnoredWindowRowViewModel row, bool active) =>
@@ -191,7 +191,7 @@ public sealed class IgnoredWindowRowViewModel : INotifyPropertyChanged
     public IgnoredWindowRowViewModel(string ignoredWindowToken)
     {
         IgnoredWindowToken = string.IsNullOrWhiteSpace(ignoredWindowToken)
-            ? throw new ArgumentException("An ignored-window token is required.", nameof(ignoredWindowToken))
+            ? throw new ArgumentException("必须提供忽略窗口令牌。", nameof(ignoredWindowToken))
             : ignoredWindowToken;
     }
 
@@ -233,7 +233,7 @@ public sealed class IgnoredWindowRowViewModel : INotifyPropertyChanged
     {
         if (!IgnoredWindowToken.Equals(rule.IgnoredWindowToken, StringComparison.Ordinal))
         {
-            throw new InvalidOperationException("The ignored-window row identity does not match the runtime record.");
+            throw new InvalidOperationException("忽略窗口行的标识与运行时记录不匹配。");
         }
 
         Active = rule.Active;

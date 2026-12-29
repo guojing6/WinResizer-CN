@@ -154,7 +154,7 @@ internal static class Program
 
             var added = viewModel.AddPreset();
             DrainDispatcher();
-            Assert(added.Name == "Preset 3" && added.Enabled && added.X == 0 && added.Y == 0 &&
+            Assert(added.Name == "预设 3" && added.Enabled && added.X == 0 && added.Y == 0 &&
                    added.Width == 1280 && added.Height == 720 && added.Hotkey is null,
                 "New Preset did not use the production defaults.");
             Assert(!existingIds.Contains(added.PresetId) && viewModel.Presets.Any(row => row.PresetId == added.PresetId),
@@ -305,7 +305,7 @@ internal static class Program
             var grid = (System.Windows.Controls.DataGrid)presetsView.FindName("PresetsGrid");
             foreach (var column in grid.Columns.Where(column =>
                          column.Header is string header &&
-                         new[] { "Preset Name", "Top", "Left", "Width", "Height" }.Contains(header)))
+                         new[] { "预设名称", "上边", "左边", "宽度", "高度" }.Contains(header)))
             {
                 Assert(!grid.IsReadOnly && !column.IsReadOnly,
                     $"The real WPF column '{column.Header}' is read-only.");
@@ -348,23 +348,23 @@ internal static class Program
 
             var collectionView = (ListCollectionView)CollectionViewSource.GetDefaultView(viewModel.Presets);
             collectionView.CustomSort = new PresetNameComparer();
-            Edit("Preset Name", "Inline 20", commitRow: false);
+            Edit("预设名称", "Inline 20", commitRow: false);
             Assert(Current().Name == "Inline 20" && row.Name == "Inline 20",
                 "Inline Name did not reach the runtime and displayed row during EditItem.");
-            Edit("Top", "123");
+            Edit("上边", "123");
             Assert(Current().Name == "Inline 20" && Current().Y == 123,
                 "Editing the next cell lost the previous committed value or targeted the wrong preset.");
-            Edit("Left", "-234");
-            Edit("Width", "1300");
-            Edit("Height", "850");
+            Edit("左边", "-234");
+            Edit("宽度", "1300");
+            Edit("高度", "850");
             Assert(Current().X == -234 && Current().Y == 123 &&
                    Current().Width == 1300 && Current().Height == 850,
                 "The real inline geometry edits were not persisted correctly.");
-            Edit("Width", "abc");
-            Edit("Height", "2147483648");
+            Edit("宽度", "abc");
+            Edit("高度", "2147483648");
             Assert(Current().Width == 1300 && Current().Height == 850,
                 "Invalid/overflow numeric input reached the runtime.");
-            Edit("Preset Name", "Cancelled", cancel: true);
+            Edit("预设名称", "Cancelled", cancel: true);
             Assert(Current().Name == "Inline 20", "Escape/cancel committed an edit.");
             Assert(!Current().Enabled && Current().Hotkey?.Key == "F20",
                 "Real inline edits changed Active or Hotkey.");

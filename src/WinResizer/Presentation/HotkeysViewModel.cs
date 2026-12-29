@@ -184,10 +184,10 @@ public sealed class HotkeysViewModel : IDisposable, INotifyPropertyChanged
     private static string GetActionDisplayName(HotkeysType type) =>
         type switch
         {
-            HotkeysType.Save => "Save Active Window",
-            HotkeysType.Restore => "Restore Active Window",
-            HotkeysType.SaveAll => "Save All Windows",
-            HotkeysType.RestoreAll => "Restore All Windows",
+            HotkeysType.Save => "保存当前窗口",
+            HotkeysType.Restore => "还原当前窗口",
+            HotkeysType.SaveAll => "保存所有窗口",
+            HotkeysType.RestoreAll => "还原所有窗口",
             _ => type.ToString(),
         };
 

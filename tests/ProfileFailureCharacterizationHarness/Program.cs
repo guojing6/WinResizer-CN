@@ -284,7 +284,7 @@ internal static class Program
                    trace.SequenceEqual(new[] { "first", "throwing", "last", "saved" }),
                 "F4F ProfileAdd did not invoke the tail subscriber and ConfigurationSaved before returning.");
             Assert(callbackFailures.Count == 1 &&
-                   callbackFailures[0].Contains("during ProfileAdd") &&
+                   callbackFailures[0].Contains("ProfileAdd 阶段") &&
                    callbackFailures[0].Contains(injected.Message),
                 "F4F ProfileAdd did not log the isolated callback failure exactly once.");
             Assert(File.ReadAllText(fixture.ConfigPath) != originalDisk &&
@@ -350,7 +350,7 @@ internal static class Program
             Assert(trace.SequenceEqual(new[] { "first", "throwing", "last", "saved" }),
                 "F4F ProfileRemove did not invoke the tail subscriber and ConfigurationSaved before returning.");
             Assert(callbackFailures.Count == 1 &&
-                   callbackFailures[0].Contains("during ProfileRemove") &&
+                   callbackFailures[0].Contains("ProfileRemove 阶段") &&
                    callbackFailures[0].Contains(injected.Message),
                 "F4F ProfileRemove did not log the isolated callback failure exactly once.");
             Assert(File.ReadAllText(fixture.ConfigPath) != originalDisk &&
@@ -415,7 +415,7 @@ internal static class Program
             Assert(trace.SequenceEqual(new[] { "saved", "first", "throwing", "last" }),
                 "F4F ProfileRename did not notify ConfigurationSaved first and invoke the tail subscriber.");
             Assert(callbackFailures.Count == 1 &&
-                   callbackFailures[0].Contains("during ProfileRename") &&
+                   callbackFailures[0].Contains("ProfileRename 阶段") &&
                    callbackFailures[0].Contains(injected.Message),
                 "F4F ProfileRename did not log the isolated callback failure exactly once.");
             Assert(File.ReadAllText(fixture.ConfigPath) != originalDisk &&
@@ -574,7 +574,7 @@ internal static class Program
             Assert(callbackTrace.SequenceEqual(new[] { "first", "throwing", "last", "post-switch" }),
                 "F4B did not invoke each ProfileSwitching subscriber and the post-switch notification in order.");
             Assert(callbackFailures.Count == 1 &&
-                   callbackFailures[0].Contains("during ProfileSwitching") &&
+                   callbackFailures[0].Contains("ProfileSwitching 阶段") &&
                    callbackFailures[0].Contains(injected.Message),
                 "F4B did not log the isolated ProfileSwitching callback failure exactly once.");
             Assert(diskAtPostSwitch == profileB.ProfileId && liveAtPostSwitch == profileB.ProfileId,
@@ -662,7 +662,7 @@ internal static class Program
             Assert(callbackTrace.SequenceEqual(new[] { "first", "throwing", "last", "saved" }),
                 "F4D did not isolate ProfileSwitch subscribers before ConfigurationSaved.");
             Assert(callbackFailures.Count == 1 &&
-                   callbackFailures[0].Contains("during ProfileSwitch") &&
+                   callbackFailures[0].Contains("ProfileSwitch 阶段") &&
                    callbackFailures[0].Contains(injected.Message),
                 "F4D did not log the isolated ProfileSwitch callback failure exactly once.");
             Assert(!fixture.Runtime.GetProfiles().Single(profile => profile.Id == fixture.A.ProfileId).IsCurrent &&

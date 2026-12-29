@@ -20,22 +20,22 @@
                  Margin="0,24,0,0"
                  FontSize="14"
                  Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-                 Text="Lightweight Windows utility for saving and restoring&#10;window positions and sizes." />
+                 Text="轻量的 Windows 工具，用于保存和还原&#10;窗口位置与大小。" />
       <TextBlock x:Name="AboutAttribution"
                  Margin="0,18,0,0"
                  FontSize="13"
                  Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                 Text="Based on WindowResizer by caoyue&#10;Enhanced with a redesigned UI and additional features." />
+                 Text="基于 caoyue 的 WindowResizer&#10;经过界面重新设计并增强了功能。" />
       <TextBlock x:Name="AboutPlatform"
                  Margin="0,18,0,0"
                  FontSize="13"
                  Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                 Text="Windows 10 / 11 · x64 · Portable&#10;.NET Framework 4.8 · WPF-UI 4.3.0&#10;MIT License" />
+                 Text="Windows 10 / 11 · x64 · 便携版&#10;.NET Framework 4.8 · WPF-UI 4.3.0&#10;MIT 许可证" />
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,24,0,0">
         <ui:Button Content="GitHub"
                    Style="{StaticResource ToolbarButtonLayoutStyle}"
                    Click="GitHub_Click" />
-        <ui:Button Content="Original project"
+        <ui:Button Content="原项目"
                    Style="{StaticResource ToolbarButtonLayoutStyle}"
                    Margin="4,0,0,0"
                    Click="OriginalProject_Click" />

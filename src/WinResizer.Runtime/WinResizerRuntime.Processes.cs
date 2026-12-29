@@ -141,7 +141,7 @@ public sealed partial class WinResizerRuntime
 
     private void MutateProcesses(Config profile, Action mutate, Action rollback)
     {
-        if (_processMutationInProgress) throw new InvalidOperationException("A Processes mutation is already in progress.");
+        if (_processMutationInProgress) throw new InvalidOperationException("已有进程变更正在进行中。");
         var list = profile.WindowSizes;
         var raiseEvents = list.RaiseListChangedEvents;
         _processMutationInProgress = true;
@@ -188,14 +188,14 @@ public sealed partial class WinResizerRuntime
     {
         ThrowIfNotRunning();
         profile = GetRequiredProfile(profileId);
-        if (string.IsNullOrWhiteSpace(processToken)) throw new ArgumentException("A process token is required.", nameof(processToken));
+        if (string.IsNullOrWhiteSpace(processToken)) throw new ArgumentException("必须提供进程令牌。", nameof(processToken));
         return GetProcessTokens(profile).FirstOrDefault(entry => entry.Value == processToken).Key
-            ?? throw new ArgumentException("The process token is stale or does not belong to this profile.", nameof(processToken));
+            ?? throw new ArgumentException("该进程令牌已失效，或不属于此配置方案。", nameof(processToken));
     }
 
     private static void ValidateProcessName(string process)
     {
-        if (string.IsNullOrWhiteSpace(process)) throw new ArgumentException("A process name is required.", nameof(process));
+        if (string.IsNullOrWhiteSpace(process)) throw new ArgumentException("必须提供进程名称。", nameof(process));
     }
 
     private static RuntimeProcessInfo ToProcessInfo(Config profile, WindowSize rule, string token) =>
@@ -218,6 +218,6 @@ public sealed partial class WinResizerRuntime
     private void RaiseProcessesChanged()
     {
         try { ProcessesChanged?.Invoke(this, EventArgs.Empty); }
-        catch (Exception exception) { _log($"ProcessesChanged handler failed: {exception}"); }
+        catch (Exception exception) { _log($"ProcessesChanged 事件处理程序失败：{exception}"); }
     }
 }

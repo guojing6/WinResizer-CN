@@ -68,7 +68,7 @@ internal sealed class CaptureWindowSource : ICaptureWindowSource
         if (!Resizer.TryGetWindowProcessId(window.Handle, out var before) || before != window.ProcessId ||
             !TryGetItem(window.Handle, out var fresh, _requireProcessModule) || fresh!.ProcessId != window.ProcessId)
         {
-            error = "The selected window was closed, replaced, or its metadata is no longer available for Capture.";
+            error = "所选窗口已关闭、被替换，或其元数据已无法用于捕获。";
             return false;
         }
 
@@ -81,9 +81,9 @@ internal sealed class CaptureWindowSource : ICaptureWindowSource
         {
             error = failure switch
             {
-                CaptureGeometryFailure.Minimized => "Minimized windows cannot be captured. Restore the window and select it again.",
-                CaptureGeometryFailure.Maximized => "Maximized windows cannot be captured. Restore the window and select it again.",
-                _ => "The current window geometry could not be captured. The window may have closed or become unavailable.",
+                CaptureGeometryFailure.Minimized => "无法捕获最小化的窗口。请还原该窗口后重新选择。",
+                CaptureGeometryFailure.Maximized => "无法捕获最大化的窗口。请还原该窗口后重新选择。",
+                _ => "无法捕获当前窗口的位置和大小。该窗口可能已关闭或不可用。",
             };
             return false;
         }
@@ -91,7 +91,7 @@ internal sealed class CaptureWindowSource : ICaptureWindowSource
         if (!Resizer.TryGetWindowProcessId(window.Handle, out var processId) || processId != window.ProcessId)
         {
             geometry = default;
-            error = "The selected window was closed or replaced before Capture completed.";
+            error = "所选窗口在捕获完成前已关闭或被替换。";
             return false;
         }
 

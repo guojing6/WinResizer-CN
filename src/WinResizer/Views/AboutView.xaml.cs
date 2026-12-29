@@ -64,13 +64,13 @@ public partial class AboutView : UserControl
         () =>
         {
             using var process = System.Diagnostics.Process.Start(AboutActions.CreateGitHubStartInfo());
-        }, "open GitHub");
+        }, "打开 GitHub");
 
     private void OriginalProject_Click(object sender, RoutedEventArgs e) => RunAction(
         () =>
         {
             using var process = System.Diagnostics.Process.Start(AboutActions.CreateOriginalProjectStartInfo());
-        }, "open the original project");
+        }, "打开原项目");
 
     private void RunAction(Action action, string description)
     {
@@ -80,10 +80,10 @@ public partial class AboutView : UserControl
         }
         catch (Exception exception)
         {
-            PortableLog.Append($"About could not {description}: {exception}");
+            PortableLog.Append($"关于页面操作失败（{description}）：{exception}");
             MessageBox.Show(
                 Window.GetWindow(this),
-                $"Could not {description}.\n\n{exception.Message}",
+                $"无法{description}。\n\n{exception.Message}",
                 "WinResizer",
                 MessageBoxButton.OK,
                 MessageBoxImage.Error);

@@ -90,7 +90,7 @@ public static class WindowUtils
             }
             catch (Exception e)
             {
-                onError?.Invoke($"Window disappeared while restoring: {e.Message}");
+                onError?.Invoke($"还原时窗口已消失：{e.Message}");
             }
         }
 

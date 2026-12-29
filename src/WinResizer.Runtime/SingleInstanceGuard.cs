@@ -20,7 +20,7 @@ public sealed class SingleInstanceGuard : IDisposable
     {
         if (string.IsNullOrWhiteSpace(mutexName))
         {
-            throw new ArgumentException("A mutex name is required.", nameof(mutexName));
+            throw new ArgumentException("必须提供互斥量名称。", nameof(mutexName));
         }
 
         var mutex = new Mutex(false, mutexName);

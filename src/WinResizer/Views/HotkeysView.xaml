@@ -10,7 +10,7 @@
       <RowDefinition Height="*" />
     </Grid.RowDefinitions>
 
-    <TextBlock Text="Global keyboard shortcuts" Style="{StaticResource PageDescriptionStyle}" />
+    <TextBlock Text="全局键盘快捷键" Style="{StaticResource PageDescriptionStyle}" />
     <Grid Grid.Row="1">
       <Grid.RowDefinitions>
         <RowDefinition Height="2*" />
@@ -22,7 +22,7 @@
                    ItemsSource="{Binding Hotkeys}"
                    Margin="0,0,0,12">
         <ui:DataGrid.Columns>
-          <DataGridTextColumn Header="Action"
+          <DataGridTextColumn Header="操作"
                               HeaderStyle="{StaticResource GridTextHeaderStyle}"
                               Binding="{Binding Action, Mode=OneWay}"
                               sorting:NaturalDataGridSortBehavior.UseNaturalString="True"
@@ -30,7 +30,7 @@
                               Width="*"
                               MinWidth="190"
                               IsReadOnly="True" />
-          <DataGridTextColumn Header="Current Key"
+          <DataGridTextColumn Header="当前按键"
                               HeaderStyle="{StaticResource GridTextHeaderStyle}"
                               Binding="{Binding CurrentKey, Mode=OneWay}"
                               sorting:NaturalDataGridSortBehavior.UseNaturalString="True"
@@ -44,7 +44,7 @@
                                   CellStyle="{StaticResource GridActionCellLayoutStyle}">
             <DataGridTemplateColumn.CellTemplate>
               <DataTemplate>
-                <ui:Button Content="Set Key"
+                <ui:Button Content="设置按键"
                            Style="{StaticResource GridActionButtonLayoutStyle}"
                            Click="SetKey_Click" />
               </DataTemplate>
@@ -54,11 +54,11 @@
       </ui:DataGrid>
 
         <WrapPanel Grid.Row="1" VerticalAlignment="Bottom">
-          <CheckBox Content="Notify On Saved"
+          <CheckBox Content="保存后通知"
                     IsChecked="{Binding NotifyOnSaved, Mode=OneWay}" Click="Option_Click" Tag="{x:Static p:ProfileOption.NotifyOnSaved}"
                     Style="{StaticResource FooterCheckBoxLayoutStyle}" />
-          <CheckBox Content="Restore All: Include minimized" IsChecked="{Binding IncludeMinimized, Mode=OneWay}" Click="Option_Click" Tag="{x:Static p:ProfileOption.RestoreAllIncludeMinimized}" Style="{StaticResource FooterCheckBoxLayoutStyle}" />
-          <CheckBox Content="Disable Hotkeys in Full Screen" IsChecked="{Binding DisableInFullScreen, Mode=OneWay}" Click="Option_Click" Tag="{x:Static p:ProfileOption.DisableInFullScreen}" Style="{StaticResource FooterCheckBoxLayoutStyle}" />
+          <CheckBox Content="全部还原：包括最小化窗口" IsChecked="{Binding IncludeMinimized, Mode=OneWay}" Click="Option_Click" Tag="{x:Static p:ProfileOption.RestoreAllIncludeMinimized}" Style="{StaticResource FooterCheckBoxLayoutStyle}" />
+          <CheckBox Content="全屏时禁用快捷键" IsChecked="{Binding DisableInFullScreen, Mode=OneWay}" Click="Option_Click" Tag="{x:Static p:ProfileOption.DisableInFullScreen}" Style="{StaticResource FooterCheckBoxLayoutStyle}" />
         </WrapPanel>
     </Grid>
   </Grid>

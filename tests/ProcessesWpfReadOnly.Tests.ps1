@@ -11,7 +11,7 @@ $allColumns = @($view.SelectNodes('//ui:DataGrid.Columns/*', $namespaceManager))
 $columns = @($allColumns | Where-Object { $_.GetAttribute('Header') -ne '' })
 $headers = @($columns | ForEach-Object { $_.GetAttribute('Header') })
 $bindings = @($columns | ForEach-Object { $_.GetAttribute('Binding') })
-$expectedHeaders = @('Process', 'Title', 'Top', 'Left', 'Right', 'Bottom', 'Auto', 'Delay')
+$expectedHeaders = @('进程', '标题', '上边', '左边', '右边', '下边', '自动', '延迟')
 if ($null -eq $dataGrid -or
     $dataGrid.GetAttribute('ItemsSource') -ne '{Binding Processes}' -or
     $columns.Count -ne 8 -or $allColumns.Count -ne 9 -or
@@ -20,15 +20,16 @@ if ($null -eq $dataGrid -or
     throw 'Processes WPF view does not expose the required eight-column data contract.'
 }
 
-if ($null -eq $view.SelectSingleNode('//ui:Button[@Content="Add" and @Click="Add_Click"]', $namespaceManager) -or
-    $null -eq $view.SelectSingleNode('//wpf:DataGridTemplateColumn[@IsReadOnly="True" and @CanUserSort="False"]//ui:Button[@Content="Remove" and @Click="Remove_Click"]', $namespaceManager)) {
+if ($null -eq $view.SelectSingleNode('//ui:Button[@Content="添加" and @Click="Add_Click"]', $namespaceManager) -or
+    $null -eq $view.SelectSingleNode('//wpf:DataGridTemplateColumn[@IsReadOnly="True" and @CanUserSort="False"]//ui:Button[@Content="移除" and @Click="Remove_Click"]', $namespaceManager)) {
     throw 'Processes Add/Remove actions are not wired.'
 }
 
-foreach ($header in @('Process', 'Title', 'Top', 'Left', 'Right', 'Bottom', 'Delay')) {
+$editableColumns = @{ '进程' = 'Process'; '标题' = 'Title'; '上边' = 'Top'; '左边' = 'Left'; '右边' = 'Right'; '下边' = 'Bottom'; '延迟' = 'Delay' }
+foreach ($header in $editableColumns.Keys) {
     $column = $columns | Where-Object { $_.GetAttribute('Header') -eq $header }
     if ($column.GetAttribute('IsReadOnly') -eq 'True' -or
-        $column.GetAttribute('SortMemberPath') -ne $header -or
+        $column.GetAttribute('SortMemberPath') -ne $editableColumns[$header] -or
         $null -eq $column.SelectSingleNode('./wpf:DataGridTemplateColumn.CellEditingTemplate//wpf:TextBox', $namespaceManager)) {
         throw "$header must have an inline editor with its own field identity."
     }

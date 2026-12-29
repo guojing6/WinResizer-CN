@@ -27,7 +27,7 @@ internal static class ApplicationIconProvider
         {
             if (stream is null)
             {
-                throw new InvalidOperationException($"Application icon resource was not found: {resourceName}");
+                throw new InvalidOperationException($"未找到应用程序图标资源：{resourceName}");
             }
 
             var decoder = BitmapDecoder.Create(

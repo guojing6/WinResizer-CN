@@ -5,7 +5,7 @@ $namespaceManager = New-Object System.Xml.XmlNamespaceManager($profilesView.Name
 $namespaceManager.AddNamespace('wpf', 'http://schemas.microsoft.com/winfx/2006/xaml/presentation')
 $namespaceManager.AddNamespace('x', 'http://schemas.microsoft.com/winfx/2006/xaml')
 $namespaceManager.AddNamespace('ui', 'http://schemas.lepo.co/wpfui/2022/xaml')
-$activeColumn = $profilesView.SelectSingleNode('//wpf:DataGridTemplateColumn[@Header="Active"]', $namespaceManager)
+$activeColumn = $profilesView.SelectSingleNode('//wpf:DataGridTemplateColumn[@Header="当前"]', $namespaceManager)
 $activeCheckBox = $null
 if ($null -ne $activeColumn) {
     $activeCheckBox = $activeColumn.SelectSingleNode('./wpf:DataGridTemplateColumn.CellTemplate/wpf:DataTemplate/wpf:CheckBox', $namespaceManager)
@@ -34,7 +34,7 @@ if ($null -ne $switchButton) {
 }
 $nameColumn = $profilesView.SelectSingleNode('//wpf:DataGridTemplateColumn[@x:Name="ProfileNameColumn"]', $namespaceManager)
 if ($null -eq $nameColumn -or
-    $nameColumn.GetAttribute('Header') -ne 'Name' -or
+    $nameColumn.GetAttribute('Header') -ne '名称' -or
     $nameColumn.GetAttribute('SortMemberPath') -ne 'Name' -or
     $null -eq $nameColumn.SelectSingleNode('./wpf:DataGridTemplateColumn.CellEditingTemplate/wpf:DataTemplate/wpf:TextBox[@x:Name="ProfileNameEditor"]', $namespaceManager)) {
     throw 'Profiles Name column is not configured for inline runtime editing.'

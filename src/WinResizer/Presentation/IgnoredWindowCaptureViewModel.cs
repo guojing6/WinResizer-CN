@@ -19,7 +19,7 @@ internal sealed class IgnoredWindowCaptureViewModel : INotifyPropertyChanged
         _source = source ?? throw new ArgumentNullException(nameof(source));
         _save = save ?? throw new ArgumentNullException(nameof(save));
         Windows = new ObservableCollection<IgnoredWindowCaptureItem>(source.GetWindows());
-        _status = Windows.Count == 0 ? "No user windows are available for Capture." : "Select a window. Metadata will be read again when you capture.";
+        _status = Windows.Count == 0 ? "没有可捕获的用户窗口。" : "选择一个窗口。捕获时将重新读取其元数据。";
     }
 
     public event PropertyChangedEventHandler? PropertyChanged;
@@ -48,8 +48,8 @@ internal sealed class IgnoredWindowCaptureViewModel : INotifyPropertyChanged
         catch (Exception exception) when (exception is IOException || exception is WinResizerException ||
             exception is ArgumentException || exception is InvalidOperationException)
         {
-            PortableLog.Append($"Ignored Windows Capture failed: {exception}");
-            SetStatus(exception is IOException ? "Capture was not saved because the portable configuration could not be saved." : exception.Message);
+            PortableLog.Append($"忽略窗口捕获失败：{exception}");
+            SetStatus(exception is IOException ? "由于无法保存便携配置，捕获结果未保存。" : exception.Message);
             return false;
         }
     }

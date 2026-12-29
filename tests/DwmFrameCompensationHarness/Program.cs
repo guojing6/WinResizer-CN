@@ -68,7 +68,7 @@ internal static class Program
                         window.Show();
                         Drain();
                         var check = (CheckBox)view.FindName("DwmFrameCompensationCheckBox");
-                        Assert(check.Content?.ToString() == "Compensate for Desktop Window Manager frame effects" &&
+            Assert(check.Content?.ToString() == "补偿桌面窗口管理器边框效果" &&
                                check.IsChecked == true, "Settings checkbox label/default binding is incorrect.");
 
                         model.SetCompensateDwmFrameEffects(false);
@@ -137,7 +137,7 @@ internal static class Program
             if (args.Length > 0)
             {
                 var shellXaml = File.ReadAllText(Path.Combine(args[0], "src", "WinResizer", "SettingsPrototypeWindow.xaml"));
-                Assert(shellXaml.Contains("Header=\"Settings\"") && shellXaml.Contains("SettingsView"),
+            Assert(shellXaml.Contains("Header=\"设置\"") && shellXaml.Contains("SettingsView"),
                     "Top-level Settings tab was not restored.");
                 var runtimeSource = File.ReadAllText(Path.Combine(args[0], "src", "WinResizer.Runtime", "WinResizerRuntime.cs"));
                 var windowUtilsSource = File.ReadAllText(Path.Combine(args[0], "src", "WinResizer.Base", "WindowUtils.cs"));

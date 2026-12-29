@@ -24,9 +24,9 @@ public partial class ProcessesView : UserControl
             exception is ArgumentException || exception is InvalidOperationException)
         {
             model.Refresh();
-            PortableLog.Append($"Processes option failed: {exception}");
+            PortableLog.Append($"进程选项操作失败：{exception}");
             MessageBox.Show(Window.GetWindow(this), exception is IOException ?
-                "The option was not changed because the portable configuration could not be saved." : exception.Message,
+                "由于无法保存便携配置，选项未更改。" : exception.Message,
                 "WinResizer", MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
@@ -120,9 +120,9 @@ public partial class ProcessesView : UserControl
         {
             restoreEditor();
             ViewModel?.Refresh();
-            if (exception is IOException) PortableLog.Append($"Processes edit failed: {exception}");
+            if (exception is IOException) PortableLog.Append($"进程编辑失败：{exception}");
             MessageBox.Show(Window.GetWindow(this), exception is IOException
-                ? "The process rule was not changed because the portable configuration could not be saved."
+                ? "由于无法保存便携配置，进程规则未更改。"
                 : exception.Message, "WinResizer", MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }

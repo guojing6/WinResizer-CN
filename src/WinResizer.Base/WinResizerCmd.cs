@@ -55,10 +55,10 @@ public static class WinResizerCmd
         {
             ResizeWindow(tp, profile, (p, e) =>
             {
-                onError?.Invoke($"Unable to resize process <{p}>, elevated privileges may be required.");
+                onError?.Invoke($"无法调整进程 <{p}> 的窗口，可能需要管理员权限。");
             }, (p, t) =>
             {
-                onError?.Invoke($"No saved settings for <{p} :: {t}>.");
+                onError?.Invoke($"没有 <{p} :: {t}> 的已保存设置。");
             });
         }
 
@@ -87,7 +87,7 @@ public static class WinResizerCmd
             i.ProfileName.Equals(profileName, StringComparison.OrdinalIgnoreCase));
         if (p is null)
         {
-            onError?.Invoke($"Profile <{profileName}> not exists");
+            onError?.Invoke($"配置方案 <{profileName}> 不存在。");
         }
 
         return p;

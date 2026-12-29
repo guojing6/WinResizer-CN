@@ -10,7 +10,7 @@ $dataGrid = $view.SelectSingleNode('//ui:DataGrid', $namespaceManager)
 $allColumns = @($view.SelectNodes('//ui:DataGrid.Columns/*', $namespaceManager))
 $columns = @($allColumns | Where-Object { $_.GetAttribute('Header') -ne '' })
 $headers = @($columns | ForEach-Object { $_.GetAttribute('Header') })
-$expectedHeaders = @('Active', 'Process', 'Class', 'Title', 'TitleMatch')
+$expectedHeaders = @('启用', '进程', '窗口类', '标题', '标题匹配')
 if ($null -eq $dataGrid -or
     $dataGrid.GetAttribute('ItemsSource') -ne '{Binding IgnoredWindows}' -or
     $columns.Count -ne 5 -or $allColumns.Count -ne 6 -or
@@ -18,9 +18,10 @@ if ($null -eq $dataGrid -or
     throw 'Ignored Windows WPF view does not expose the required five read-only columns.'
 }
 
-foreach ($header in @('Process', 'Class', 'Title')) {
+$editableColumns = @{ '进程' = 'Process'; '窗口类' = 'Class'; '标题' = 'Title' }
+foreach ($header in $editableColumns.Keys) {
     $column = $columns | Where-Object { $_.GetAttribute('Header') -eq $header }
-    if ($column.GetAttribute('SortMemberPath') -ne $header -or
+    if ($column.GetAttribute('SortMemberPath') -ne $editableColumns[$header] -or
         $null -eq $column.SelectSingleNode('./wpf:DataGridTemplateColumn.CellEditingTemplate//wpf:TextBox', $namespaceManager)) {
         throw "$header has no inline editor."
     }
@@ -43,9 +44,9 @@ if ($settingsCode -match 'IgnoredWindowRow|Sample ignored window|TitleMatchOptio
     throw 'Ignored Windows WPF read-only ViewModel is not wired to the global Runtime lifecycle.'
 }
 
-if ($null -eq $view.SelectSingleNode('//ui:Button[@Content="Remove" and @Click="Remove_Click"]', $namespaceManager) -or
-    $null -eq $view.SelectSingleNode('//ui:Button[@Content="Add" and @Click="Add_Click"]', $namespaceManager) -or
-    $null -eq $view.SelectSingleNode('//ui:Button[@Content="Capture Window" and @Click="Capture_Click"]', $namespaceManager)) {
+if ($null -eq $view.SelectSingleNode('//ui:Button[@Content="移除" and @Click="Remove_Click"]', $namespaceManager) -or
+    $null -eq $view.SelectSingleNode('//ui:Button[@Content="添加" and @Click="Add_Click"]', $namespaceManager) -or
+    $null -eq $view.SelectSingleNode('//ui:Button[@Content="捕获窗口" and @Click="Capture_Click"]', $namespaceManager)) {
     throw 'Ignored Windows sample actions are still active.'
 }
 

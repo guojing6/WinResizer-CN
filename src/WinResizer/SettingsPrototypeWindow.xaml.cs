@@ -35,7 +35,7 @@ public partial class SettingsPrototypeWindow : Wpf.Ui.Controls.FluentWindow, ISe
     private readonly DwmFrameCompensationViewModel _dwmFrameCompensationViewModel;
     private readonly WinResizerRuntime _runtime;
     private string _activeProfileName = string.Empty;
-    private string _dpiStatus = "DPI: detecting…";
+    private string _dpiStatus = "DPI: 检测中…";
 
     public ThemeService ThemeService { get; } = new ThemeService();
     public ThemeViewModel ThemePreferences { get; }
@@ -302,7 +302,7 @@ public partial class SettingsPrototypeWindow : Wpf.Ui.Controls.FluentWindow, ISe
     }
 
     private void UpdateStatusText() =>
-        DpiStatusText.Text = $"{_dpiStatus}      Profile: {_activeProfileName}";
+        DpiStatusText.Text = $"{_dpiStatus}      配置方案：{_activeProfileName}";
 
     private void OnApplicationThemeChanged(ApplicationTheme theme, Color accent)
     {

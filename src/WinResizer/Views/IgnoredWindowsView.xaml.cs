@@ -88,9 +88,9 @@ public partial class IgnoredWindowsView : UserControl
         {
             restoreEditor();
             ViewModel?.Refresh();
-            if (exception is IOException) PortableLog.Append($"Ignored Windows edit failed: {exception}");
+            if (exception is IOException) PortableLog.Append($"忽略窗口编辑失败：{exception}");
             MessageBox.Show(Window.GetWindow(this), exception is IOException
-                ? "The ignored-window rule was not changed because the portable configuration could not be saved."
+                ? "由于无法保存便携配置，忽略窗口规则未更改。"
                 : exception.Message, "WinResizer", MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }

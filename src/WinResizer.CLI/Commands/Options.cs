@@ -12,7 +12,7 @@ namespace WinResizer.CLI.Commands
                 "--config",
                 "-c"
             },
-            description: "Config file path, use current config file if omitted.",
+            description: "配置文件路径；省略时使用当前配置文件。",
             parseArgument: result =>
             {
                 if (result.Tokens.Count == 0)
@@ -37,7 +37,7 @@ namespace WinResizer.CLI.Commands
                 "--profile",
                 "-P"
             },
-            description: "Profile name, use current profile if omitted.")
+            description: "配置方案名称；省略时使用当前配置方案。")
         {
             IsRequired = false;
             AllowMultipleArgumentsPerToken = false;
@@ -52,7 +52,7 @@ namespace WinResizer.CLI.Commands
                 "--process",
                 "-p"
             },
-            description: "Filter by process name; if omitted, consider windows from all processes.")
+            description: "按进程名称筛选；省略时考虑所有进程的窗口。")
         {
             IsRequired = false;
             AllowMultipleArgumentsPerToken = false;
@@ -67,7 +67,7 @@ namespace WinResizer.CLI.Commands
                 "--title",
                 "-t"
             },
-            description: "Window title regex filter; if omitted, no title filter is applied.")
+            description: "窗口标题正则表达式筛选；省略时不应用标题筛选。")
         {
             IsRequired = false;
             AllowMultipleArgumentsPerToken = false;
@@ -82,7 +82,7 @@ namespace WinResizer.CLI.Commands
                 "--verbose",
                 "-v"
             },
-            description: "Show more details.")
+            description: "显示更多详细信息。")
         {
             IsRequired = false;
             AllowMultipleArgumentsPerToken = false;

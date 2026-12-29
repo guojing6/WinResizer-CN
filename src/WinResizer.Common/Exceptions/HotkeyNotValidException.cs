@@ -1,11 +1,11 @@
-﻿using System;
+using System;
 
 namespace WinResizer.Common.Exceptions;
 
 public class HotkeyNotValidException : WinResizerException
 {
     public HotkeyNotValidException()
-        : base("Not a valid hotkey.")
+        : base("不是有效的快捷键。")
     {
     }
 

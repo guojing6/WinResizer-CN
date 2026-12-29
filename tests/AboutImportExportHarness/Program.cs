@@ -53,7 +53,7 @@ internal static class Program
                 Assert(link.Cursor == System.Windows.Input.Cursors.Hand &&
                     link.ReadLocalValue(Hyperlink.ForegroundProperty) != DependencyProperty.UnsetValue,
                     "Config link must keep a local foreground overriding hover triggers and a Hand cursor.");
-                var info = Descendants<TextBlock>(settings).Single(block => block.Text.StartsWith("WinResizer configuration settings"));
+                var info = Descendants<TextBlock>(settings).Single(block => block.Text.StartsWith("WinResizer 的配置设置"));
                 Assert(info.FontWeight == FontWeights.Normal && info.Foreground == app.Resources["TextFillColorPrimaryBrush"], "Config information text style invalid.");
                 var themeGrid = (Grid)((ComboBox)settings.FindName("ThemeComboBox")).Parent;
                 Assert(themeGrid.Parent is Grid, "Theme white panel remains.");
@@ -62,7 +62,7 @@ internal static class Program
                     "Theme label remains or ComboBox is not aligned left.");
                 var startup = (CheckBox)settings.FindName("StartupCheckBox");
                 var importButton = Descendants<System.Windows.Controls.Primitives.ButtonBase>(settings)
-                    .Single(button => Equals(button.Content, "Import"));
+                    .Single(button => Equals(button.Content, "导入"));
                 var left = ((ComboBox)settings.FindName("ThemeComboBox")).TranslatePoint(new Point(), settings).X;
                 Assert(new FrameworkElement[] { startup, info, importButton }.All(element =>
                     Math.Abs(element.TranslatePoint(new Point(), settings).X - left) < 0.1),
@@ -106,8 +106,8 @@ internal static class Program
                 Assert(File.ReadAllText(Path.Combine(directory, "WinResizer.config.pre-import.bak")) == originalDisk, "Import backup missing/invalid.");
                 Assert(backupPath != null && File.Exists(backupPath) && File.ReadAllText(backupPath) == originalDisk,
                     "Import did not return its actual backup path.");
-                Assert(AboutActions.ImportSuccessMessage(backupPath) == "Configuration was imported successfully." + Environment.NewLine +
-                    Environment.NewLine + "The previous configuration was backed up to:" + Environment.NewLine + backupPath, "Import success message invalid.");
+                Assert(AboutActions.ImportSuccessMessage(backupPath) == "配置已成功导入。" + Environment.NewLine +
+                    Environment.NewLine + "先前的配置已备份到：" + Environment.NewLine + backupPath, "Import success message invalid.");
                 var imported = ConfigFactory.Current; var importedDisk = File.ReadAllText(active);
                 var invalid = Path.Combine(directory, "invalid.json"); File.WriteAllText(invalid, "not JSON");
                 ExpectFailure(() => AboutActions.Import(invalid));
@@ -143,7 +143,7 @@ internal static class Program
             var github = Descendants<System.Windows.Controls.Primitives.ButtonBase>(about)
                 .Single(button => Equals(button.Content, "GitHub"));
             var originalProject = Descendants<System.Windows.Controls.Primitives.ButtonBase>(about)
-                .Single(button => Equals(button.Content, "Original project"));
+                .Single(button => Equals(button.Content, "原项目"));
             var description = (TextBlock)about.FindName("AboutDescription");
             var attribution = (TextBlock)about.FindName("AboutAttribution");
             var platform = (TextBlock)about.FindName("AboutPlatform");
@@ -159,9 +159,9 @@ internal static class Program
                 Math.Abs(github.TranslatePoint(new Point(), about).Y -
                          originalProject.TranslatePoint(new Point(), about).Y) < 0.1,
                 "About links are not in one row.");
-            Assert(description.Text == "Lightweight Windows utility for saving and restoring\nwindow positions and sizes." &&
-                attribution.Text == "Based on WindowResizer by caoyue\nEnhanced with a redesigned UI and additional features." &&
-                platform.Text == "Windows 10 / 11 · x64 · Portable\n.NET Framework 4.8 · WPF-UI 4.3.0\nMIT License",
+            Assert(description.Text == "轻量的 Windows 工具，用于保存和还原\n窗口位置与大小。" &&
+                attribution.Text == "基于 caoyue 的 WindowResizer\n经过界面重新设计并增强了功能。" &&
+                platform.Text == "Windows 10 / 11 · x64 · 便携版\n.NET Framework 4.8 · WPF-UI 4.3.0\nMIT 许可证",
                 "About information text differs from the approved copy.");
             Assert(!Descendants<ComboBox>(about).Any() && !Descendants<CheckBox>(about).Any() &&
                    Descendants<System.Windows.Controls.Primitives.ButtonBase>(about).Count() == 2,

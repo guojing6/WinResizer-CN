@@ -63,10 +63,10 @@ internal static class Program
             var restoreRow = Find(viewModel, HotkeysType.Restore);
             var saveAllRow = Find(viewModel, HotkeysType.SaveAll);
             var restoreAllRow = Find(viewModel, HotkeysType.RestoreAll);
-            Assert(saveRow.Action == "Save Active Window" &&
-                   restoreRow.Action == "Restore Active Window" &&
-                   saveAllRow.Action == "Save All Windows" &&
-                   restoreAllRow.Action == "Restore All Windows",
+            Assert(saveRow.Action == "保存当前窗口" &&
+                   restoreRow.Action == "还原当前窗口" &&
+                   saveAllRow.Action == "保存所有窗口" &&
+                   restoreAllRow.Action == "还原所有窗口",
                 "WPF Hotkeys action labels do not use the WinResizer terminology.");
             Assert(saveRow.CurrentKey == "Ctrl+Shift+S", "Active Profile A Save hotkey is incorrect.");
             Assert(restoreRow.CurrentKey == "Ctrl+Shift+R", "Active Profile A Restore hotkey is incorrect.");
@@ -125,7 +125,7 @@ internal static class Program
                     CreateHotkey("F4", "Ctrl", "Shift"));
                 throw new InvalidOperationException("Conflicting hotkey was accepted.");
             }
-            catch (InvalidOperationException exception) when (exception.Message.Contains("already used by", StringComparison.Ordinal))
+            catch (InvalidOperationException exception) when (exception.Message.Contains("已被", StringComparison.Ordinal))
             {
             }
 
@@ -288,19 +288,19 @@ internal static class Program
             var model = window.ProfileOptions;
             var tabs = (System.Windows.Controls.TabControl)window.FindName("SettingsTabs");
             var hotkeys = (System.Windows.Controls.UserControl)window.FindName("HotkeysPage");
-            Assert(tabs.Items.Cast<System.Windows.Controls.TabItem>().Any(tab => Equals(tab.Header, "Settings")), "Settings tab is missing.");
-            var processesTab = tabs.Items.Cast<System.Windows.Controls.TabItem>().Single(tab => Equals(tab.Header, "Processes"));
+            Assert(tabs.Items.Cast<System.Windows.Controls.TabItem>().Any(tab => Equals(tab.Header, "设置")), "Settings tab is missing.");
+            var processesTab = tabs.Items.Cast<System.Windows.Controls.TabItem>().Single(tab => Equals(tab.Header, "进程"));
             var processes = (System.Windows.Controls.UserControl)processesTab.Content;
             Assert(processes.DataContext is ProcessesViewModel, "Processes table ViewModel was replaced by profile options.");
             Assert(tabs.Items.Cast<System.Windows.Controls.TabItem>().Select(tab => tab.Header.ToString()).SequenceEqual(
-                new[] { "Hotkeys", "Presets", "Processes", "Ignored", "Profiles", "Settings", "About" }), "Final tab layout changed.");
+                new[] { "快捷键", "预设", "进程", "忽略窗口", "配置方案", "设置", "关于" }), "Final tab layout changed.");
             var options = new (ProfileOption Id, string Text, Func<bool> Get)[]
             {
-                (ProfileOption.NotifyOnSaved, "Notify On Saved", () => model.NotifyOnSaved),
-                (ProfileOption.RestoreAllIncludeMinimized, "Restore All: Include minimized", () => model.IncludeMinimized),
-                (ProfileOption.DisableInFullScreen, "Disable Hotkeys in Full Screen", () => model.DisableInFullScreen),
-                (ProfileOption.EnableResizeByTitle, "Resize By Title", () => model.ResizeByTitle),
-                (ProfileOption.EnableAutoResizeDelay, "Auto Resize Delay", () => model.AutoResizeDelay),
+                (ProfileOption.NotifyOnSaved, "保存后通知", () => model.NotifyOnSaved),
+                (ProfileOption.RestoreAllIncludeMinimized, "全部还原：包括最小化窗口", () => model.IncludeMinimized),
+                (ProfileOption.DisableInFullScreen, "全屏时禁用快捷键", () => model.DisableInFullScreen),
+                (ProfileOption.EnableResizeByTitle, "按标题调整", () => model.ResizeByTitle),
+                (ProfileOption.EnableAutoResizeDelay, "自动调整延迟", () => model.AutoResizeDelay),
             };
             var profiles = ConfigFactory.Profiles.Configs;
             var aId = ConfigFactory.Current.ProfileId;
@@ -380,7 +380,7 @@ internal static class Program
                 model.SetHotkey(row, key);
                 DrainDispatcher();
                 grid.UpdateLayout();
-                var button = Descendants<System.Windows.Controls.Button>(grid).Single(item => Equals(item.Content, "Set Key") && ReferenceEquals(item.DataContext, row));
+                var button = Descendants<System.Windows.Controls.Button>(grid).Single(item => Equals(item.Content, "设置按键") && ReferenceEquals(item.DataContext, row));
                 Dispatcher.CurrentDispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(() =>
                 {
                     var dialog = app.Windows.OfType<WinResizer.Views.HotkeyCaptureDialog>().Single();

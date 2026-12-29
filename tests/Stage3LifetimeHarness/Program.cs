@@ -214,11 +214,12 @@ internal static class Program
         Task.WaitAll(tasks);
 
         var lines = File.ReadAllLines(Path.Combine(logDirectory, "WinResizer.error.log"));
+        const string logSeparator = "] 错误：";
         var messages = lines.Select(line =>
         {
-            var separator = line.IndexOf("] Error: ", StringComparison.Ordinal);
+            var separator = line.IndexOf(logSeparator, StringComparison.Ordinal);
             Assert(separator >= 0, "PortableLog produced a malformed or interleaved entry.");
-            return line.Substring(separator + "] Error: ".Length);
+            return line.Substring(separator + logSeparator.Length);
         }).ToArray();
         var counts = messages.GroupBy(message => message).ToDictionary(group => group.Key, group => group.Count());
         Assert(lines.Length == workerCount * entriesPerWorker,
@@ -310,8 +311,8 @@ internal static class Program
 
         Assert(runtime.SwitchProfile(profileB.ProfileId), "Runtime profile switch failed.");
         Assert(runtimeOsdNotifications == 1 &&
-               lastRuntimeOsdTitle == "Config Reloaded" &&
-               lastRuntimeOsdMessage == "Profile switched to <Profile B>.",
+               lastRuntimeOsdTitle == "配置已重新加载" &&
+               lastRuntimeOsdMessage == "已切换到配置方案 <Profile B>。",
             "One synchronous profile switch did not emit exactly one profile OSD.");
         Assert(fake.UnregisterAllCount == 1 && fake.RegisterCount == 4, "Profile switch did not reload hotkeys exactly once.");
         ConfigFactory.Load(externalPath);
@@ -421,8 +422,8 @@ internal static class Program
             "Tray menu still exposes the old product name.");
         Assert(traySource.Contains("private static string BuildTooltip() => \"WinResizer\";"),
             "Tray tooltip is not exactly WinResizer.");
-        Assert(traySource.Contains("new Forms.ToolStripMenuItem($\"Profile: {profile.Name}\")"),
-            "Tray profile menu items do not use the Profile: name format.");
+        Assert(traySource.Contains("new Forms.ToolStripMenuItem($\"配置方案：{profile.Name}\")"),
+            "Tray profile menu items do not use the localized profile name format.");
         Assert(
             traySource.IndexOf("new Forms.ToolStripMenuItem(\"WinResizer\", null, OnSettings)", StringComparison.Ordinal) <
             traySource.IndexOf("new Forms.ToolStripSeparator()", StringComparison.Ordinal) &&
@@ -430,11 +431,11 @@ internal static class Program
             traySource.IndexOf("foreach (var profile in _runtime.GetProfiles())", StringComparison.Ordinal),
             "Tray WinResizer command is not the first menu item followed by a separator.");
         Assert(
-            traySource.IndexOf("new Forms.ToolStripMenuItem(\"Save All Windows\"", StringComparison.Ordinal) <
-            traySource.IndexOf("new Forms.ToolStripMenuItem(\"Restore All Windows\"", StringComparison.Ordinal) &&
-            traySource.IndexOf("new Forms.ToolStripMenuItem(\"Restore All Windows\"", StringComparison.Ordinal) <
-            traySource.IndexOf("new Forms.ToolStripMenuItem(\"Exit\"", StringComparison.Ordinal),
-            "Tray menu Save All Windows/Restore All Windows/Exit order is incorrect.");
+            traySource.IndexOf("new Forms.ToolStripMenuItem(\"保存所有窗口\"", StringComparison.Ordinal) <
+            traySource.IndexOf("new Forms.ToolStripMenuItem(\"还原所有窗口\"", StringComparison.Ordinal) &&
+            traySource.IndexOf("new Forms.ToolStripMenuItem(\"还原所有窗口\"", StringComparison.Ordinal) <
+            traySource.IndexOf("new Forms.ToolStripMenuItem(\"退出\"", StringComparison.Ordinal),
+            "Tray menu Save All/Restore All/Exit order is incorrect.");
         Assert(traySource.Contains("OnSettings(sender, e);"),
             "Tray left click does not use the shared Main window command path.");
         Assert(traySource.IndexOf("tray?.Dispose();", StringComparison.Ordinal) <
@@ -548,17 +549,17 @@ internal static class Program
                traySource.Contains("_osdNotifications.Show(e.Title, e.Message, e.Level)") &&
                traySource.Contains("_osdNotifications.Dispose()"),
             "Tray does not reuse and dispose one shared OSD service.");
-        AssertNotificationLevelNear(runtimeSource, "$\"Process <{processName}> saved!\"",
+        AssertNotificationLevelNear(runtimeSource, "$\"已保存进程 <{processName}>！\"",
             "RuntimeNotificationLevel.Success", "Save Active Window");
-        AssertNotificationLevelNear(runtimeSource, "Current processes saved.",
+        AssertNotificationLevelNear(runtimeSource, "已保存当前所有进程。",
             "RuntimeNotificationLevel.Success", "Save All Windows");
-        AssertNotificationLevelNear(runtimeSource, "Profile switched to",
+        AssertNotificationLevelNear(runtimeSource, "已切换到配置方案",
             "RuntimeNotificationLevel.Success", "profile switch");
-        AssertNotificationLevelNear(runtimeSource, "No Operations Available",
+        AssertNotificationLevelNear(runtimeSource, "没有可执行的操作",
             "RuntimeNotificationLevel.Info", "Restore Active Window no-match");
-        AssertNotificationLevelNear(runtimeSource, "Unable to resize process",
+        AssertNotificationLevelNear(runtimeSource, "无法调整进程",
             "RuntimeNotificationLevel.Warning", "Restore Active Window process failure");
-        AssertNotificationLevelNear(runtimeSource, "Register preset hotkey",
+        AssertNotificationLevelNear(runtimeSource, "注册预设快捷键",
             "RuntimeNotificationLevel.Error", "preset hotkey registration failure");
 
         var restoreAllBody = SourceSection(runtimeSource, "public void RestoreAll()", "public void Dispose()");
@@ -613,11 +614,11 @@ internal static class Program
             for (var index = 0; index < 20; index++)
             {
                 now = now.AddMilliseconds(1);
-                service.Show("Config Reloaded", $"Profile switched to <Profile {index + 1}>.", RuntimeNotificationLevel.Success);
+                service.Show("配置已重新加载", $"已切换到配置方案 <Profile {index + 1}>。", RuntimeNotificationLevel.Success);
             }
 
             Assert(windowCreateCount == 1 && window.ShowCount == 22 &&
-                   window.LastMessage == "Profile switched to <Profile 20>." &&
+                   window.LastMessage == "已切换到配置方案 <Profile 20>。" &&
                    timer.IsEnabled && timer.StartCount == 23,
                 "Twenty rapid notifications were queued or did not leave the latest message current.");
 

@@ -26,7 +26,7 @@ public sealed class RegistryStartupStore : IStartupStore
     public void Write(string command)
     {
         using var key = Registry.CurrentUser.CreateSubKey(KeyPath)
-            ?? throw new IOException("The current user's startup registry key could not be opened.");
+            ?? throw new IOException("无法打开当前用户的启动项注册表键。");
         key.SetValue(ValueName, command, RegistryValueKind.String);
     }
 
@@ -48,7 +48,7 @@ public sealed class SystemStartupService
         var root = string.IsNullOrWhiteSpace(currentExe) ? null : Path.GetPathRoot(currentExe);
         if (string.IsNullOrWhiteSpace(currentExe) || !Path.IsPathRooted(currentExe) ||
             root == @"\" || root == "/" || root?.EndsWith(":", StringComparison.Ordinal) == true || currentExe.IndexOf('"') >= 0)
-            throw new ArgumentException("The current executable must have an absolute path without quotation marks.", nameof(currentExe));
+            throw new ArgumentException("当前可执行文件的路径必须是绝对路径，且不能包含引号。", nameof(currentExe));
         _command = "\"" + currentExe + "\"";
     }
 
@@ -56,7 +56,7 @@ public sealed class SystemStartupService
     {
         using var process = Process.GetCurrentProcess();
         var path = process.MainModule?.FileName
-            ?? throw new IOException("The current executable path could not be determined.");
+            ?? throw new IOException("无法确定当前可执行文件的路径。");
         return new SystemStartupService(new RegistryStartupStore(), path);
     }
 

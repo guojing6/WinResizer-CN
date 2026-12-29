@@ -1,11 +1,11 @@
-﻿using System;
+using System;
 
 namespace WinResizer.Common.Exceptions;
 
 public class HotkeyHookException : WinResizerException
 {
     public HotkeyHookException()
-        : base("Unable to register hotkeys.")
+        : base("无法注册快捷键。")
     {
     }
 

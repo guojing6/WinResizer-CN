@@ -58,14 +58,14 @@ public sealed class ProcessesViewModel : IDisposable
     {
         if (_disposed || context.Revision != Volatile.Read(ref _profileRevision) ||
             !_runtime.GetProfiles().Any(profile => profile.IsCurrent && profile.Id == context.ProfileId))
-            throw new InvalidOperationException("The profiles changed while Capture Window was open. Please capture again.");
+            throw new InvalidOperationException("打开捕获窗口期间配置方案已发生变化。请重新捕获。");
 
         var process = capture.Window.ProcessModuleName;
         if (string.IsNullOrWhiteSpace(process))
-            throw new ArgumentException("The selected window's executable module name could not be read.");
+            throw new ArgumentException("无法读取所选窗口的可执行模块名称。");
         var geometry = capture.Geometry;
         if (geometry.Width <= 0 || geometry.Height <= 0)
-            throw new ArgumentException("The selected window geometry is invalid.");
+            throw new ArgumentException("所选窗口的位置和大小无效。");
         var title = _runtime.GetEnableResizeByTitle() && !string.IsNullOrEmpty(capture.Window.Title)
             ? capture.Window.Title : "*";
         var existing = _runtime.GetProcesses(context.ProfileId).FirstOrDefault(rule =>
@@ -115,7 +115,7 @@ public sealed class ProcessesViewModel : IDisposable
             if (field != nameof(ProcessRowViewModel.Top) && field != nameof(ProcessRowViewModel.Left) &&
                 field != nameof(ProcessRowViewModel.Right) && field != nameof(ProcessRowViewModel.Bottom) &&
                 field != nameof(ProcessRowViewModel.Delay))
-                throw new ArgumentException("This Processes field is read-only.", nameof(field));
+                throw new ArgumentException("此进程字段为只读。", nameof(field));
             if (!int.TryParse(text, NumberStyles.Integer, CultureInfo.CurrentCulture, out var value))
             {
                 Refresh();
@@ -270,10 +270,10 @@ public sealed class ProcessRowViewModel : INotifyPropertyChanged
     public ProcessRowViewModel(string profileId, string processToken)
     {
         ProfileId = string.IsNullOrWhiteSpace(profileId)
-            ? throw new ArgumentException("A profile ID is required.", nameof(profileId))
+            ? throw new ArgumentException("必须提供配置方案 ID。", nameof(profileId))
             : profileId;
         ProcessToken = string.IsNullOrWhiteSpace(processToken)
-            ? throw new ArgumentException("A process token is required.", nameof(processToken))
+            ? throw new ArgumentException("必须提供进程令牌。", nameof(processToken))
             : processToken;
     }
 
@@ -336,7 +336,7 @@ public sealed class ProcessRowViewModel : INotifyPropertyChanged
         if (!ProfileId.Equals(process.ProfileId, StringComparison.Ordinal) ||
             !ProcessToken.Equals(process.ProcessToken, StringComparison.Ordinal))
         {
-            throw new InvalidOperationException("The process row identity does not match the runtime record.");
+            throw new InvalidOperationException("进程行的标识与运行时记录不匹配。");
         }
 
         Process = process.Process;

@@ -7,13 +7,13 @@ $namespaceManager.AddNamespace('wpf', 'http://schemas.microsoft.com/winfx/2006/x
 $namespaceManager.AddNamespace('x', 'http://schemas.microsoft.com/winfx/2006/xaml')
 $namespaceManager.AddNamespace('ui', 'http://schemas.lepo.co/wpfui/2022/xaml')
 
-$activeColumn = $presetsView.SelectSingleNode('//wpf:DataGridTemplateColumn[@Header="Active"]', $namespaceManager)
-$activeCheckBox = $presetsView.SelectSingleNode('//wpf:DataGridTemplateColumn[@Header="Active"]//wpf:CheckBox', $namespaceManager)
-$setKeyButton = $presetsView.SelectSingleNode('//ui:Button[@Content="Set Key"]', $namespaceManager)
-$captureButton = $presetsView.SelectSingleNode('//ui:Button[@Content="Capture"]', $namespaceManager)
-$removeButton = $presetsView.SelectSingleNode('//ui:Button[@Content="Remove"]', $namespaceManager)
-$newPresetButton = $presetsView.SelectSingleNode('//ui:Button[@Content="New Preset"]', $namespaceManager)
-$captureWindowButton = $presetsView.SelectSingleNode('//ui:Button[@Content="Capture Window"]', $namespaceManager)
+$activeColumn = $presetsView.SelectSingleNode('//wpf:DataGridTemplateColumn[@Header="启用"]', $namespaceManager)
+$activeCheckBox = $presetsView.SelectSingleNode('//wpf:DataGridTemplateColumn[@Header="启用"]//wpf:CheckBox', $namespaceManager)
+$setKeyButton = $presetsView.SelectSingleNode('//ui:Button[@Content="设置按键"]', $namespaceManager)
+$captureButton = $presetsView.SelectSingleNode('//ui:Button[@Content="捕获"]', $namespaceManager)
+$removeButton = $presetsView.SelectSingleNode('//ui:Button[@Content="移除"]', $namespaceManager)
+$newPresetButton = $presetsView.SelectSingleNode('//ui:Button[@Content="新建预设"]', $namespaceManager)
+$captureWindowButton = $presetsView.SelectSingleNode('//ui:Button[@Content="捕获窗口"]', $namespaceManager)
 $dataGrid = $presetsView.SelectSingleNode('//ui:DataGrid', $namespaceManager)
 
 if ($null -eq $activeColumn -or
@@ -51,7 +51,7 @@ if ($presetsViewCode -match 'RegisterHotKey|UnRegisterHotKey' -or
     $hotkeysViewCode -notmatch 'allowClear:\s*true' -or
     $hotkeysViewCode -notmatch 'SetHotkey\(row, null\)' -or
     $hotkeysViewCode -match 'RegisterHotKey|UnRegisterHotKey' -or
-    $hotkeysViewXaml -match 'Content="Clear"') {
+    $hotkeysViewXaml -match 'Content="清除"') {
     throw 'Presets runtime wiring or Global Hotkeys compatibility checks failed.'
 }
 

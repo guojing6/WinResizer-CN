@@ -48,8 +48,8 @@ public partial class PresetsView : UserControl
             viewModel.Refresh();
             if (exception is IOException)
             {
-                PortableLog.Append($"Preset Capture failed: {exception}");
-                ShowError("Capture was not saved because the portable configuration could not be saved.");
+                PortableLog.Append($"预设捕获失败：{exception}");
+                ShowError("由于无法保存便携配置，捕获结果未保存。");
             }
             else ShowError(exception.Message);
         }
@@ -83,9 +83,9 @@ public partial class PresetsView : UserControl
         }
         catch (IOException exception)
         {
-            PortableLog.Append($"Preset Add operation failed: {exception}");
+            PortableLog.Append($"预设添加操作失败：{exception}");
             ViewModel.Refresh();
-            ShowError("The preset was not added because the portable configuration could not be saved.");
+            ShowError("由于无法保存便携配置，预设未添加。");
         }
     }
 
@@ -124,9 +124,9 @@ public partial class PresetsView : UserControl
         catch (IOException exception)
         {
             checkBox.IsChecked = row.Enabled;
-            PortableLog.Append($"Preset Active operation failed: {exception}");
+            PortableLog.Append($"预设启用操作失败：{exception}");
             ViewModel.Refresh();
-            ShowError("The preset state was not changed because the portable configuration could not be saved.");
+            ShowError("由于无法保存便携配置，预设状态未更改。");
         }
     }
 
@@ -182,9 +182,9 @@ public partial class PresetsView : UserControl
         }
         catch (IOException exception)
         {
-            PortableLog.Append($"Preset Set Key operation failed: {exception}");
+            PortableLog.Append($"预设快捷键设置操作失败：{exception}");
             ViewModel.Refresh();
-            ShowError("The preset hotkey was not changed because the portable configuration could not be saved.");
+            ShowError("由于无法保存便携配置，预设快捷键未更改。");
         }
     }
 
@@ -203,7 +203,7 @@ public partial class PresetsView : UserControl
             }
 
             ViewModel.Refresh();
-            ShowError("The preset could not be removed.");
+            ShowError("无法移除预设。");
         }
         catch (ArgumentException exception)
         {
@@ -222,9 +222,9 @@ public partial class PresetsView : UserControl
         }
         catch (IOException exception)
         {
-            PortableLog.Append($"Preset Remove operation failed: {exception}");
+            PortableLog.Append($"预设移除操作失败：{exception}");
             ViewModel.Refresh();
-            ShowError("The preset was not removed because the portable configuration could not be saved.");
+            ShowError("由于无法保存便携配置，预设未移除。");
         }
     }
 
@@ -369,9 +369,9 @@ public partial class PresetsView : UserControl
         }
         catch (IOException exception)
         {
-            PortableLog.Append($"Preset inline edit failed: {exception}");
+            PortableLog.Append($"预设行内编辑失败：{exception}");
             ViewModel.Refresh();
-            ShowError("The preset was not changed because the portable configuration could not be saved.");
+            ShowError("由于无法保存便携配置，预设未更改。");
         }
     }
 

@@ -144,12 +144,12 @@ internal static class Program
                 var startup = (CheckBox)settings.FindName("StartupCheckBox");
                 Assert(combo.Width == 130 && combo.HorizontalAlignment == HorizontalAlignment.Left, "Theme sizing/alignment wrong.");
                 Assert(!Descendants<TextBlock>(settings).Any(text => text.Text == "Theme" || text.Text == "Startup"), "Unwanted label remains.");
-                var import = Descendants<System.Windows.Controls.Primitives.ButtonBase>(settings).Single(button => Equals(button.Content, "Import"));
-                var info = Descendants<TextBlock>(settings).Single(text => text.Text.StartsWith("WinResizer configuration settings"));
+                var import = Descendants<System.Windows.Controls.Primitives.ButtonBase>(settings).Single(button => Equals(button.Content, "导入"));
+                var info = Descendants<TextBlock>(settings).Single(text => text.Text.StartsWith("WinResizer 的配置设置"));
                 var left = combo.TranslatePoint(new Point(), settings).X;
                 Assert(new FrameworkElement[] { combo, startup, import, info }.All(element => Math.Abs(element.TranslatePoint(new Point(), settings).X - left) < 0.1), "Settings controls do not share the same left edge.");
-                Assert(Equals(startup.Content, "Run on system startup") && startup.IsChecked == false && startup.IsEnabled, "Startup control binding wrong.");
-                Assert(Descendants<System.Windows.Controls.Primitives.ButtonBase>(settings).Any(button => Equals(button.Content, "Export")) && settings.ConfigPath == ConfigFactory.ConfigPath, "Settings actions regressed.");
+                Assert(Equals(startup.Content, "开机自动启动") && startup.IsChecked == false && startup.IsEnabled, "Startup control binding wrong.");
+                Assert(Descendants<System.Windows.Controls.Primitives.ButtonBase>(settings).Any(button => Equals(button.Content, "导出")) && settings.ConfigPath == ConfigFactory.ConfigPath, "Settings actions regressed.");
                 startup.SetCurrentValue(CheckBox.IsCheckedProperty, true);
                 startup.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent)); Drain();
                 Assert(service.IsEnabled && startup.IsChecked == true, "Real Settings click did not enable startup.");

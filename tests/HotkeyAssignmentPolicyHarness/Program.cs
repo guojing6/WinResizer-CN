@@ -30,8 +30,8 @@ internal static class Program
         try { action(); }
         catch (HotkeyNotAllowedException exception)
         {
-            Assert(HotkeyNotAllowedException.Title == "Hotkey Not Allowed", "Incorrect policy title.");
-            Assert(exception.Message == "Ctrl+Alt shortcuts without the Windows key can conflict with AltGr and prevent typing national characters.\nAdd the Windows key or choose another shortcut.", "Incorrect policy message.");
+            Assert(HotkeyNotAllowedException.Title == "不允许使用此快捷键", "Incorrect policy title.");
+            Assert(exception.Message == "不包含 Windows 键的 Ctrl+Alt 快捷键可能与 AltGr 冲突，导致无法输入部分国家/地区字符。\n请添加 Windows 键或选择其他快捷键。", "Incorrect policy message.");
             return;
         }
         throw new InvalidOperationException("Unsafe assignment was accepted.");

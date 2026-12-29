@@ -17,7 +17,7 @@ public static class ConfigPathProvider
         var directory = baseDirectory ?? AppContext.BaseDirectory;
         if (string.IsNullOrWhiteSpace(directory))
         {
-            throw new InvalidOperationException("Application base directory is unavailable.");
+            throw new InvalidOperationException("应用程序基目录不可用。");
         }
 
         return Path.Combine(Path.GetFullPath(directory), ConfigFileName);

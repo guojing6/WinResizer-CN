@@ -60,7 +60,7 @@ internal static class Program
             {
                 activeRuntime.Save();
                 Assert(notifications.Count == 1, "NotifyOnSaved=true did not emit exactly one Save notification.");
-                Assert(notifications[0].Title == "Config Saved" &&
+                Assert(notifications[0].Title == "配置已保存" &&
                        notifications[0].Level == RuntimeNotificationLevel.Success &&
                        notifications[0].OpenProcessSettings,
                     "The Save notification did not preserve production metadata.");

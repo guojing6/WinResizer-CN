@@ -138,7 +138,7 @@ internal sealed class TrayService : IDisposable
         {
             if (stream is null)
             {
-                throw new InvalidOperationException($"Tray icon resource was not found: {resourceName}");
+                throw new InvalidOperationException($"未找到托盘图标资源：{resourceName}");
             }
 
             using (var loaded = new Icon(stream))
@@ -156,7 +156,7 @@ internal sealed class TrayService : IDisposable
 
         foreach (var profile in _runtime.GetProfiles())
         {
-            var item = new Forms.ToolStripMenuItem($"Profile: {profile.Name}")
+            var item = new Forms.ToolStripMenuItem($"配置方案：{profile.Name}")
             {
                 Checked = profile.IsCurrent,
                 CheckOnClick = false,
@@ -166,10 +166,10 @@ internal sealed class TrayService : IDisposable
         }
 
         _menu.Items.Add(new Forms.ToolStripSeparator());
-        _menu.Items.Add(new Forms.ToolStripMenuItem("Save All Windows", null, (sender, args) => RunCommand(_runtime.SaveAll)));
-        _menu.Items.Add(new Forms.ToolStripMenuItem("Restore All Windows", null, (sender, args) => RunCommand(_runtime.RestoreAll)));
+        _menu.Items.Add(new Forms.ToolStripMenuItem("保存所有窗口", null, (sender, args) => RunCommand(_runtime.SaveAll)));
+        _menu.Items.Add(new Forms.ToolStripMenuItem("还原所有窗口", null, (sender, args) => RunCommand(_runtime.RestoreAll)));
         _menu.Items.Add(new Forms.ToolStripSeparator());
-        _menu.Items.Add(new Forms.ToolStripMenuItem("Exit", null, (sender, args) => _exit()));
+        _menu.Items.Add(new Forms.ToolStripMenuItem("退出", null, (sender, args) => _exit()));
     }
 
     private static string BuildTooltip() => "WinResizer";
@@ -219,10 +219,10 @@ internal sealed class TrayService : IDisposable
         }
         catch (Exception exception)
         {
-            _log($"Tray command failed: {exception}");
+            _log($"托盘命令执行失败：{exception}");
             _osdNotifications.Show(
-                "Operation Failed",
-                "An error occurred. Check WinResizer.error.log for details.",
+                "操作失败",
+                "发生错误。详情请查看 WinResizer.error.log。",
                 RuntimeNotificationLevel.Error);
         }
     }

@@ -36,19 +36,19 @@ public partial class SettingsView : UserControl
         }
         catch (Exception exception)
         {
-            PortableLog.Append($"Windows startup settings could not be read: {exception}");
+            PortableLog.Append($"无法读取 Windows 启动设置：{exception}");
         }
     }
 
     private void Startup_Click(object sender, RoutedEventArgs e) => RunAction(
         () => ((StartupViewModel)StartupCheckBox.DataContext).SetEnabled(StartupCheckBox.IsChecked == true),
-        "change Windows startup settings");
+        "更改 Windows 启动设置");
 
     private void ConfigPath_Click(object sender, RoutedEventArgs e) => RunAction(
         () =>
         {
             using var process = Process.Start(AboutActions.CreateConfigStartInfo());
-        }, "show the configuration file in Explorer");
+        }, "在资源管理器中显示配置文件");
 
     private void Import_Click(object sender, RoutedEventArgs e) => RunAction(() =>
     {
@@ -62,10 +62,10 @@ public partial class SettingsView : UserControl
         MessageBox.Show(
             Window.GetWindow(this),
             AboutActions.ImportSuccessMessage(backupPath),
-            "Configuration Imported",
+            "配置已导入",
             MessageBoxButton.OK,
             MessageBoxImage.Information);
-    }, "import configuration");
+    }, "导入配置");
 
     private void Export_Click(object sender, RoutedEventArgs e) => RunAction(() =>
     {
@@ -74,7 +74,7 @@ public partial class SettingsView : UserControl
         {
             AboutActions.Export(dialog.FileName);
         }
-    }, "export configuration");
+    }, "导出配置");
 
     private void Theme_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
@@ -91,11 +91,11 @@ public partial class SettingsView : UserControl
         catch (Exception exception) when (exception is IOException || exception is ArgumentException ||
                                           exception is InvalidOperationException)
         {
-            PortableLog.Append($"Theme change failed: {exception}");
+            PortableLog.Append($"主题更改失败：{exception}");
             MessageBox.Show(
                 Window.GetWindow(this),
                 exception is IOException
-                    ? "The theme was not changed because the portable configuration could not be saved."
+                    ? "由于无法保存便携配置，主题未更改。"
                     : exception.Message,
                 "WinResizer",
                 MessageBoxButton.OK,
@@ -118,11 +118,11 @@ public partial class SettingsView : UserControl
                                           exception is ArgumentException || exception is InvalidOperationException)
         {
             model.Refresh();
-            PortableLog.Append($"DWM frame compensation setting failed: {exception}");
+            PortableLog.Append($"DWM 边框补偿设置失败：{exception}");
             MessageBox.Show(
                 Window.GetWindow(this),
                 exception is IOException
-                    ? "The setting was not changed because the portable configuration could not be saved."
+                    ? "由于无法保存便携配置，设置未更改。"
                     : exception.Message,
                 "WinResizer",
                 MessageBoxButton.OK,
@@ -138,10 +138,10 @@ public partial class SettingsView : UserControl
         }
         catch (Exception exception)
         {
-            PortableLog.Append($"Settings could not {description}: {exception}");
+            PortableLog.Append($"设置操作失败（{description}）：{exception}");
             MessageBox.Show(
                 Window.GetWindow(this),
-                $"Could not {description}.\n\n{exception.Message}",
+                $"无法{description}。\n\n{exception.Message}",
                 "WinResizer",
                 MessageBoxButton.OK,
                 MessageBoxImage.Error);

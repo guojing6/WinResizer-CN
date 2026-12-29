@@ -56,9 +56,9 @@ try {
     Assert-True ($source.Contains('var windows = Resizer.GetOpenWindows();')) 'CLI no longer enumerates open windows'
     Assert-True ($source.Contains('bool resizeAllProcesses = string.IsNullOrEmpty(process);')) 'CLI no longer treats omitted process as all processes'
     Assert-True ($source.Contains('if (!resizeAllProcesses)') -and !$source.Contains('GetForegroundHandle')) 'Foreground/process branch changed'
-    $processHelp = 'Filter by process name; if omitted, consider windows from all processes.'
+    $processHelp = '按进程名称筛选；省略时考虑所有进程的窗口。'
     Assert-True ($optionSource.Contains($processHelp) -and !$optionSource.Contains('foreground process')) 'F1 process help does not describe the optional filter'
-    Assert-True ($optionSource.Contains('Window title regex filter; if omitted, no title filter is applied.')) 'Title filter help does not describe regex behavior'
+    Assert-True ($optionSource.Contains('窗口标题正则表达式筛选；省略时不应用标题筛选。')) 'Title filter help does not describe regex behavior'
 
     $help = Invoke-Cli @('resize', '--help')
     Assert-True ($help.ExitCode -eq 0 -and $help.Stdout.Contains($processHelp) -and !$help.Stdout.Contains('foreground process')) 'CLI help does not describe the all-process default'
@@ -67,7 +67,7 @@ try {
     $nonexistentProcess = 'cli-a-absent-' + [guid]::NewGuid().ToString('N') + '.exe'
     $none = Invoke-Cli @('resize', '--config', $config, '--process', $nonexistentProcess, '--verbose')
     Assert-True ($none.ExitCode -eq 1) 'Zero matching windows did not return exit code 1'
-    Assert-True ($none.Stdout.Contains('No windows resized.')) 'Zero-window verbose report changed'
+    Assert-True ($none.Stdout.Contains('未调整任何窗口。')) 'Zero-window verbose report changed'
 
     # One controlled top-level HWND matches the CLI filter, but the fixture has no saved rule.
     $title = 'CLI-A-' + [guid]::NewGuid().ToString('N').Substring(0, 8)
@@ -82,7 +82,7 @@ try {
     $processName = [Diagnostics.Process]::GetCurrentProcess().MainModule.ModuleName
     $match = Invoke-Cli @('resize', '--config', $config, '--process', $processName, '--title', [regex]::Escape($title), '--verbose')
     Assert-True ($match.ExitCode -eq 1) 'Matched HWND without a saved rule did not return exit code 1'
-    Assert-True ($match.Stdout.Contains($title) -and $match.Stdout.Contains('No saved settings.')) "Matched failure was not reported: stdout=$($match.Stdout); stderr=$($match.Stderr)"
+    Assert-True ($match.Stdout.Contains($title) -and $match.Stdout.Contains('没有已保存的设置。')) "Matched failure was not reported: stdout=$($match.Stdout); stderr=$($match.Stderr)"
 
     $fixture = @{
         CurrentProfileId = 'cli-a'
@@ -113,19 +113,19 @@ try {
     $otherForm.Show()
     [Windows.Forms.Application]::DoEvents()
     $partial = Invoke-Cli @('resize', '--config', $successConfig, '--process', $processName, '--title', [regex]::Escape($title), '--verbose')
-    Assert-True ($partial.ExitCode -eq 0 -and $partial.Stdout.Contains($title + '-no-rule') -and $partial.Stdout.Contains('No saved settings.')) "Partial success did not preserve exit code 0: exit=$($partial.ExitCode); stdout=$($partial.Stdout); stderr=$($partial.Stderr)"
+    Assert-True ($partial.ExitCode -eq 0 -and $partial.Stdout.Contains($title + '-no-rule') -and $partial.Stdout.Contains('没有已保存的设置。')) "Partial success did not preserve exit code 0: exit=$($partial.ExitCode); stdout=$($partial.Stdout); stderr=$($partial.Stderr)"
 
     # F3: production title matching has an explicit finite timeout and a failure branch.
     Assert-True ($source.Contains('new Regex(title, RegexOptions.None, TimeSpan.FromMilliseconds(500))')) 'Title regex has no explicit 500 ms timeout or changed options'
-    Assert-True ($source.Contains('catch (RegexMatchTimeoutException)') -and $source.Contains('Window title matching timed out.')) 'Regex timeout is not reported as a failed operation'
+    Assert-True ($source.Contains('catch (RegexMatchTimeoutException)') -and $source.Contains('窗口标题匹配超时。')) 'Regex timeout is not reported as a failed operation'
     $invalidRegex = Invoke-Cli @('resize', '--config', $config, '--process', $nonexistentProcess, '--title', '[')
-    Assert-True ($invalidRegex.ExitCode -eq 0 -and $invalidRegex.Stdout.Contains('Unterminated [] set')) "PRE-FIX: invalid title regex exit/report changed: exit=$($invalidRegex.ExitCode); stdout=$($invalidRegex.Stdout); stderr=$($invalidRegex.Stderr)"
+    Assert-True ($invalidRegex.ExitCode -eq 0 -and ($invalidRegex.Stdout.Contains('Unterminated [] set') -or $invalidRegex.Stdout.Contains('未终止的 [] 集'))) "PRE-FIX: invalid title regex exit/report changed: exit=$($invalidRegex.ExitCode); stdout=$($invalidRegex.Stdout); stderr=$($invalidRegex.Stderr)"
 
     # The nested quantified pattern reliably reaches the bounded timeout on a controlled long title.
     $form.Text = ('a' * 512) + '!'
     [Windows.Forms.Application]::DoEvents()
     $timedOut = Invoke-Cli @('resize', '--config', $config, '--process', $processName, '--title', '^(a+)+$')
-    Assert-True ($timedOut.ExitCode -eq 1 -and $timedOut.Stdout.Contains('Window title matching timed out.')) "Regex timeout did not return the existing failure code: exit=$($timedOut.ExitCode); stdout=$($timedOut.Stdout); stderr=$($timedOut.Stderr)"
+    Assert-True ($timedOut.ExitCode -eq 1 -and $timedOut.Stdout.Contains('窗口标题匹配超时。')) "Regex timeout did not return the existing failure code: exit=$($timedOut.ExitCode); stdout=$($timedOut.Stdout); stderr=$($timedOut.Stderr)"
 
     # F6: invoke the real verbose renderer with controlled title text; no real HWND is needed.
     [void][Reflection.Assembly]::LoadFrom((Join-Path $bin 'Spectre.Console.dll'))

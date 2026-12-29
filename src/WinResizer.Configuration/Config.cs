@@ -132,7 +132,7 @@ public class Config
 
             if (entry.Value is not null && entry.Value.Equals(hotkey))
             {
-                return $"Hotkeys -> '{entry.Key}'";
+                return $"快捷键“{entry.Key}”";
             }
         }
 
@@ -147,8 +147,8 @@ public class Config
 
                 if (preset.Hotkey is not null && preset.Hotkey.Equals(hotkey))
                 {
-                    var name = string.IsNullOrWhiteSpace(preset.Name) ? "Unnamed" : preset.Name;
-                    return $"Preset -> '{name}'";
+                    var name = string.IsNullOrWhiteSpace(preset.Name) ? "未命名" : preset.Name;
+                    return $"预设“{name}”";
                 }
             }
         }

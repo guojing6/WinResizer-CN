@@ -18,7 +18,7 @@
     </Grid.RowDefinitions>
 
     <StackPanel Orientation="Horizontal" Style="{StaticResource PageToolbarStyle}">
-      <ui:Button Content="New Profile"
+      <ui:Button Content="新建配置方案"
                  Appearance="Primary"
                  Style="{StaticResource ToolbarButtonLayoutStyle}"
                  Click="NewProfile_Click" />
@@ -33,7 +33,7 @@
                  RowEditEnding="ProfilesGrid_RowEditEnding">
       <ui:DataGrid.Columns>
         <DataGridTemplateColumn x:Name="ProfileNameColumn"
-                                Header="Name"
+                                Header="名称"
                                 SortMemberPath="Name"
                                 HeaderStyle="{StaticResource GridTextHeaderStyle}"
                                 sorting:NaturalDataGridSortBehavior.UseNaturalString="True"
@@ -53,7 +53,7 @@
             </DataTemplate>
           </DataGridTemplateColumn.CellEditingTemplate>
         </DataGridTemplateColumn>
-        <DataGridTemplateColumn Header="Active"
+        <DataGridTemplateColumn Header="当前"
                                 HeaderStyle="{StaticResource GridBooleanHeaderStyle}"
                                 IsReadOnly="True"
                                 Width="72"
@@ -70,7 +70,7 @@
         <DataGridTemplateColumn Header="" Width="100" MinWidth="100" CellStyle="{StaticResource GridActionCellLayoutStyle}">
           <DataGridTemplateColumn.CellTemplate>
             <DataTemplate>
-              <ui:Button Content="Remove"
+              <ui:Button Content="移除"
                          IsEnabled="{Binding CanRemove}"
                          Style="{StaticResource GridActionButtonLayoutStyle}"
                          Click="RemoveProfile_Click" />

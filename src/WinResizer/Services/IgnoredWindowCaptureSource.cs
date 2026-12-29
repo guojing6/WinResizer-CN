@@ -54,7 +54,7 @@ internal sealed class IgnoredWindowCaptureSource : IIgnoredWindowCaptureSource
     public bool TryCapture(IgnoredWindowCaptureItem preview, out IgnoredWindowCaptureItem? current, out string error)
     {
         current = null;
-        error = "The selected window was closed, replaced, or is no longer available. Select another window.";
+        error = "所选窗口已关闭、被替换或不再可用。请选择其他窗口。";
         // Read all metadata afresh, bracketed by HWND/PID checks inside TryRead.
         if (!Resizer.TryGetWindowProcessId(preview.Handle, out var pid) || pid != preview.ProcessId ||
             !TryRead(preview.Handle, out var fresh) || fresh!.ProcessId != preview.ProcessId)

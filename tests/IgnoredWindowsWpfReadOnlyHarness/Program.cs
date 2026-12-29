@@ -357,9 +357,9 @@ internal static class Program
                 presenter.ApplyTemplate();
                 editor = (TextBox)presenter.ContentTemplate.FindName("IgnoredEditor", presenter);
             };
-            foreach (var field in new[] { "Process", "Class", "Title" })
+            foreach (var (header, field) in new[] { ("进程", "Process"), ("窗口类", "Class"), ("标题", "Title") })
             {
-                var column = grid.Columns.Single(item => Equals(item.Header, field));
+                var column = grid.Columns.Single(item => Equals(item.Header, header));
                 grid.ScrollIntoView(row, column);
                 grid.CurrentCell = new DataGridCellInfo(row, column);
                 grid.UpdateLayout();
@@ -389,7 +389,7 @@ internal static class Program
                     $"ComboBox expected {mode}, actual {row.TitleMatch}, title '{row.Title}', items {combo.Items.Count}, loaded {combo.IsLoaded}");
             }
             var initialCount = model.IgnoredWindows.Count;
-            var addButton = Descendants<Button>(control).Single(button => Equals(button.Content, "Add"));
+            var addButton = Descendants<Button>(control).Single(button => Equals(button.Content, "添加"));
             addButton.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
             Pump(dispatcher);
             grid.UpdateLayout();
@@ -398,7 +398,7 @@ internal static class Program
             grid.ScrollIntoView(addedRow);
             grid.UpdateLayout();
             var removeButton = Descendants<Button>(grid).Single(button =>
-                Equals(button.Content, "Remove") && ReferenceEquals(button.DataContext, addedRow));
+                Equals(button.Content, "移除") && ReferenceEquals(button.DataContext, addedRow));
             removeButton.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
             Pump(dispatcher);
             Assert(model.IgnoredWindows.Count == initialCount && !runtime.GetIgnoredWindows().Any(rule =>
@@ -406,7 +406,7 @@ internal static class Program
             var dialogSource = new DialogCaptureSource();
             var dialog = new IgnoredWindowCaptureDialog(dialogSource, capture => model.AddCapturedIgnoredWindow(capture)) { Owner = window };
             dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(() =>
-                Descendants<Button>(dialog).Single(button => Equals(button.Content, "Capture"))
+                Descendants<Button>(dialog).Single(button => Equals(button.Content, "捕获"))
                     .RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent))));
             Assert(dialog.ShowDialog() == true, "Capture dialog did not complete.");
             Pump(dispatcher);

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -53,7 +53,7 @@ public static class WindowCmd
             }
             catch (RegexMatchTimeoutException)
             {
-                onError?.Invoke("Window title matching timed out. Choose a simpler --title pattern.");
+                onError?.Invoke("窗口标题匹配超时。请选择更简单的 --title 模式。");
                 return false;
             }
         }
@@ -63,18 +63,18 @@ public static class WindowCmd
         {
             var succeeded = TryResizeWindow(tp.Handle, profile, (p, e) =>
             {
-                tp.Result = "Elevated privileges may be required.";
+                tp.Result = "可能需要管理员权限。";
                 if (!resizeAllProcesses)
                 {
-                    onError?.Invoke($"Unable to resize process <{p}>, elevated privileges may be required.");
+                    onError?.Invoke($"无法调整进程 <{p}> 的窗口，可能需要管理员权限。");
                 }
             }, (p, t) =>
             {
-                var message = $"No saved settings.";
+                var message = "没有已保存的设置。";
                 tp.Result = message;
                 if (!resizeAllProcesses)
                 {
-                    onError?.Invoke($"No saved settings for <{p} :: {t}>.");
+                    onError?.Invoke($"没有 <{p} :: {t}> 的已保存设置。");
                 }
             });
 
@@ -84,7 +84,7 @@ public static class WindowCmd
             }
             else if (string.IsNullOrEmpty(tp.Result))
             {
-                tp.Result = "Window resize did not complete.";
+                tp.Result = "窗口调整未完成。";
             }
         }
 
@@ -127,7 +127,7 @@ public static class WindowCmd
             i.ProfileName.Equals(profileName, StringComparison.OrdinalIgnoreCase));
         if (p is null)
         {
-            onError?.Invoke($"Profile <{profileName}> not exists");
+            onError?.Invoke($"配置方案 <{profileName}> 不存在。");
         }
 
         return p;

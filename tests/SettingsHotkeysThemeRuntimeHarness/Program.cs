@@ -282,7 +282,7 @@ internal static class Program
                     File.WriteAllText(importPath, candidate.ToString());
                     var failure = Capture(() => ConfigFactory.Load(importPath));
                     Assert(failure is JsonSerializationException &&
-                           failure.Message == $"Invalid hotkey key at {location}: \"{value}\".",
+                           failure.Message == $"位置 {location} 处的快捷键按键无效：\"{value}\"。",
                         "Invalid Key did not produce a location-specific validation error: " + value + " (" + failure + ")");
                     Assert(File.ReadAllText(activePath) == diskBefore &&
                            ConfigFactory.ConfigPath == currentPath && ReferenceEquals(ConfigFactory.Current, liveBefore),
@@ -395,7 +395,7 @@ internal static class Program
                 var liveBeforeModifier = ConfigFactory.Current;
                 File.WriteAllText(importPath, invalidModifier.ToString());
                 var modifierFailure = Capture(() => ConfigFactory.Load(importPath));
-                Assert(modifierFailure is JsonSerializationException && modifierFailure.Message == "Invalid hotkey modifiers." &&
+                Assert(modifierFailure is JsonSerializationException && modifierFailure.Message == "无效的快捷键修饰键。" &&
                        ReferenceEquals(liveBeforeModifier, ConfigFactory.Current) && File.ReadAllText(activePath) == diskBeforeModifier,
                     "Existing modifier validation changed.");
             }

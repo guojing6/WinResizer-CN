@@ -10,7 +10,7 @@ namespace WinResizer.CLI.Commands
 {
     internal class ResizeCommand : Command
     {
-        public ResizeCommand() : base("resize", "Resize window by process and window title.")
+        public ResizeCommand() : base("resize", "按进程和窗口标题调整窗口大小。")
         {
             var configOption = new ConfigOption();
             AddOption(configOption);
@@ -42,19 +42,19 @@ namespace WinResizer.CLI.Commands
         {
             if (!lists.Any())
             {
-                Output.Echo("No windows resized.");
+                Output.Echo("未调整任何窗口。");
                 return;
             }
 
             var table = new Table();
-            table.AddColumn(new TableColumn("Handle"));
-            table.AddColumn(new TableColumn("Process"));
-            table.AddColumn(new TableColumn("Title"));
-            table.AddColumn(new TableColumn("Success").Centered());
-            table.AddColumn(new TableColumn("Error"));
+            table.AddColumn(new TableColumn("句柄"));
+            table.AddColumn(new TableColumn("进程"));
+            table.AddColumn(new TableColumn("标题"));
+            table.AddColumn(new TableColumn("成功").Centered());
+            table.AddColumn(new TableColumn("错误"));
             foreach (var item in lists)
             {
-                var result = string.IsNullOrEmpty(item.Result) ? "[green]Y[/]" : "[red]N[/]";
+                var result = string.IsNullOrEmpty(item.Result) ? "[green]是[/]" : "[red]否[/]";
                 table.AddRow(
                     Markup.Escape(item.Handle.ToString()),
                     $"[green]{Markup.Escape(item.ProcessName ?? string.Empty)}[/]",

@@ -4,10 +4,10 @@ $hotkeysViewPath = Join-Path $PSScriptRoot '..\src\WinResizer\Views\HotkeysView.
 $namespaceManager = New-Object System.Xml.XmlNamespaceManager($hotkeysView.NameTable)
 $namespaceManager.AddNamespace('wpf', 'http://schemas.microsoft.com/winfx/2006/xaml/presentation')
 $namespaceManager.AddNamespace('ui', 'http://schemas.lepo.co/wpfui/2022/xaml')
-$setKeyButton = $hotkeysView.SelectSingleNode('//ui:Button[@Content="Set Key"]', $namespaceManager)
-$actionColumn = $hotkeysView.SelectSingleNode('//wpf:DataGridTextColumn[@Header="Action"]', $namespaceManager)
-$currentKeyColumn = $hotkeysView.SelectSingleNode('//wpf:DataGridTextColumn[@Header="Current Key"]', $namespaceManager)
-$notifyCheckBox = $hotkeysView.SelectSingleNode('//wpf:CheckBox[@Content="Notify On Saved"]', $namespaceManager)
+$setKeyButton = $hotkeysView.SelectSingleNode('//ui:Button[@Content="设置按键"]', $namespaceManager)
+$actionColumn = $hotkeysView.SelectSingleNode('//wpf:DataGridTextColumn[@Header="操作"]', $namespaceManager)
+$currentKeyColumn = $hotkeysView.SelectSingleNode('//wpf:DataGridTextColumn[@Header="当前按键"]', $namespaceManager)
+$notifyCheckBox = $hotkeysView.SelectSingleNode('//wpf:CheckBox[@Content="保存后通知"]', $namespaceManager)
 if ($null -eq $setKeyButton -or $setKeyButton.GetAttribute('Click') -ne 'SetKey_Click' -or
     $null -eq $actionColumn -or $null -eq $currentKeyColumn -or
     $null -eq $notifyCheckBox -or

@@ -30,7 +30,7 @@ public static class KeyHelper
     public static Keys GetKey(this Hotkeys hotKeys) =>
         HotkeyMainKey.TryParse(hotKeys.Key, out Keys k)
             ? k
-            : throw new HotkeyNotValidException($"Key {hotKeys.Key} not valid.");
+            : throw new HotkeyNotValidException($"按键 {hotKeys.Key} 无效。");
 
     public static bool IsModifierKey(this Keys key)
     {

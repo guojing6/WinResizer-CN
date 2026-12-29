@@ -75,12 +75,12 @@ public sealed class PresetsViewModel : IDisposable
     {
         if (string.IsNullOrWhiteSpace(profileId))
         {
-            throw new ArgumentException("A profile ID is required.", nameof(profileId));
+            throw new ArgumentException("必须提供配置方案 ID。", nameof(profileId));
         }
 
         if (string.IsNullOrWhiteSpace(presetId))
         {
-            throw new ArgumentException("A preset ID is required.", nameof(presetId));
+            throw new ArgumentException("必须提供预设 ID。", nameof(presetId));
         }
 
         var updated = _runtime.UpdatePreset(profileId, presetId, name, left, top, width, height);
@@ -104,7 +104,7 @@ public sealed class PresetsViewModel : IDisposable
     internal RuntimePresetInfo CapturePreset(string profileId, string presetId, CapturedWindow capture)
     {
         var current = GetPreset(profileId, presetId)
-            ?? throw new InvalidOperationException("The preset no longer exists.");
+            ?? throw new InvalidOperationException("该预设已不存在。");
         return UpdatePreset(profileId, presetId, current.Name,
             capture.Geometry.Top, capture.Geometry.Left, capture.Geometry.Width, capture.Geometry.Height);
     }
@@ -201,7 +201,7 @@ public sealed class PresetsViewModel : IDisposable
     {
         var currentProfile = _runtime.GetProfiles().FirstOrDefault(profile => profile.IsCurrent);
         return currentProfile?.Id
-            ?? throw new InvalidOperationException("There is no active profile.");
+            ?? throw new InvalidOperationException("没有当前配置方案。");
     }
 
     private void QueueRefresh(DispatcherPriority priority)
@@ -235,10 +235,10 @@ public sealed class PresetRowViewModel : INotifyPropertyChanged
     public PresetRowViewModel(string profileId, string presetId)
     {
         ProfileId = string.IsNullOrWhiteSpace(profileId)
-            ? throw new ArgumentException("A profile ID is required.", nameof(profileId))
+            ? throw new ArgumentException("必须提供配置方案 ID。", nameof(profileId))
             : profileId;
         PresetId = string.IsNullOrWhiteSpace(presetId)
-            ? throw new ArgumentException("A preset ID is required.", nameof(presetId))
+            ? throw new ArgumentException("必须提供预设 ID。", nameof(presetId))
             : presetId;
     }
 

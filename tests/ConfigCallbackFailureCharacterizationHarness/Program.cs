@@ -600,7 +600,7 @@ internal static class Program
     private static void AssertCallbackFailureLogged(string stage)
     {
         Assert(CallbackFailures.Any(message =>
-                message.IndexOf("during " + stage, StringComparison.Ordinal) >= 0 &&
+                message.IndexOf(" " + stage + " 阶段", StringComparison.Ordinal) >= 0 &&
                 message.IndexOf(nameof(ControlledCallbackException), StringComparison.Ordinal) >= 0),
             $"No callback failure log identified stage {stage} and the controlled exception type.");
     }

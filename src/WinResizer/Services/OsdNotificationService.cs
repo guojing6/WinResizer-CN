@@ -61,7 +61,7 @@ internal static class OsdIconResources
         var resource = Application.GetResourceStream(GetResourceUri(kind));
         if (resource is null)
         {
-            throw new InvalidOperationException($"OSD icon resource was not found: {GetAssetFileName(kind)}");
+            throw new InvalidOperationException($"未找到 OSD 图标资源：{GetAssetFileName(kind)}");
         }
 
         using (resource.Stream)

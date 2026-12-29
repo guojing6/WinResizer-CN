@@ -31,7 +31,7 @@ public static class ConfigFactory
     {
         if (string.IsNullOrWhiteSpace(portablePath))
         {
-            throw new ArgumentException("A portable configuration path is required.", nameof(portablePath));
+            throw new ArgumentException("必须提供便携配置路径。", nameof(portablePath));
         }
 
         ConfigPath = Path.GetFullPath(portablePath);
@@ -40,14 +40,14 @@ public static class ConfigFactory
     // Kept as a source-compatible bridge for existing callers and tests.  The
     // second argument is intentionally ignored: there is no roaming/AppData
     // configuration mode anymore.
-    [Obsolete("Use SetPortablePath. The second path is no longer supported.")]
+    [Obsolete("请使用 SetPortablePath。不再支持第二个路径。")]
     public static void SetPath(string portablePath, string ignoredLegacyPath) => SetPortablePath(portablePath);
 
     private static void EnsureConfiguredPath()
     {
         if (string.IsNullOrWhiteSpace(ConfigPath))
         {
-            throw new InvalidOperationException("The portable configuration path has not been initialized.");
+            throw new InvalidOperationException("尚未初始化便携配置路径。");
         }
     }
 
@@ -134,13 +134,13 @@ public static class ConfigFactory
         EnsureConfiguredPath();
         if (string.IsNullOrWhiteSpace(path))
         {
-            throw new ArgumentException("An export path is required.", nameof(path));
+            throw new ArgumentException("必须提供导出路径。", nameof(path));
         }
 
         var destination = Path.GetFullPath(path);
         if (destination.Equals(ConfigPath, StringComparison.OrdinalIgnoreCase))
         {
-            throw new InvalidOperationException("The export path must be different from the active configuration path.");
+            throw new InvalidOperationException("导出路径不能与当前配置路径相同。");
         }
 
         WriteProfiles(destination, Profiles, null);
@@ -156,10 +156,10 @@ public static class ConfigFactory
         if (migrated)
         {
             if (document.GetValue("WindowSizes", StringComparison.OrdinalIgnoreCase) is null)
-                throw new JsonSerializationException("Unrecognized configuration format.");
+                throw new JsonSerializationException("无法识别的配置格式。");
 
             var config = LoadOldConfig(text)
-                ?? throw new JsonSerializationException("Configuration is empty.");
+                ?? throw new JsonSerializationException("配置为空。");
             config.ProfileName = Profiles.DefaultProfileName;
             config.ProfileId = Config.GenerateConfigId();
             candidate = new Profiles(config.ProfileId, new System.Collections.Generic.List<Config> { config });
@@ -167,7 +167,7 @@ public static class ConfigFactory
         else
         {
             candidate = document.ToObject<Profiles>()
-                ?? throw new JsonSerializationException("Configuration is empty.");
+                ?? throw new JsonSerializationException("配置为空。");
         }
 
         var normalizedIgnoredWindows = NormalizeIgnoredWindows(candidate);
@@ -177,14 +177,14 @@ public static class ConfigFactory
             candidate.Configs.Any(c => c is null || string.IsNullOrWhiteSpace(c.ProfileId) ||
                                       c.WindowSizes is null || c.WindowSizes.Any(w => w is null)) ||
             candidate.Configs.Select(c => c.ProfileId).Distinct().Count() != candidate.Configs.Count)
-            throw new JsonSerializationException("Invalid profiles.");
+            throw new JsonSerializationException("配置方案数据无效。");
 
         foreach (var config in candidate.Configs)
         {
             ValidateConfigData(config);
             config.Presets = config.Presets ?? new BindingList<WindowPreset>();
             if (config.Presets.Any(p => p is null))
-                throw new JsonSerializationException("Invalid preset.");
+                throw new JsonSerializationException("预设数据无效。");
         }
 
         var currentId = candidate.Configs.Any(c => c.ProfileId == candidate.CurrentProfileId)
@@ -210,7 +210,7 @@ public static class ConfigFactory
     {
         if (string.IsNullOrWhiteSpace(path))
         {
-            throw new ArgumentException("A configuration path is required.", nameof(path));
+            throw new ArgumentException("必须提供配置路径。", nameof(path));
         }
 
         var fullPath = path;
@@ -302,7 +302,7 @@ public static class ConfigFactory
             var directory = Path.GetDirectoryName(fullPath);
             if (string.IsNullOrWhiteSpace(directory))
             {
-                throw new InvalidOperationException("The configuration directory is unavailable.");
+                throw new InvalidOperationException("配置目录不可用。");
             }
 
             Directory.CreateDirectory(directory);
@@ -417,12 +417,12 @@ public static class ConfigFactory
     {
         if (config.ProfileName is null || config.WindowSizes is null ||
             config.WindowSizes.Any(w => w is null || string.IsNullOrWhiteSpace(w.Name) || w.Title is null))
-            throw new JsonSerializationException("Invalid process or profile data.");
+            throw new JsonSerializationException("进程或配置方案数据无效。");
 
         foreach (var entry in config.Keys)
         {
             if (!Enum.IsDefined(typeof(HotkeysType), entry.Key))
-                throw new JsonSerializationException($"Invalid hotkey type: {entry.Key}.");
+                throw new JsonSerializationException($"无效的快捷键类型：{entry.Key}。");
 
             ValidateHotkeyData(entry.Value, $"Profiles[\"{config.ProfileName}\"].Keys.{entry.Key}.Key");
         }
@@ -432,12 +432,12 @@ public static class ConfigFactory
             foreach (var preset in config.Presets)
             {
                 if (preset is null || string.IsNullOrWhiteSpace(preset.Id) || preset.Name is null)
-                    throw new JsonSerializationException("Invalid preset data.");
+                    throw new JsonSerializationException("预设数据无效。");
                 ValidateHotkeyData(preset.Hotkey, $"Profiles[\"{config.ProfileName}\"].Presets[\"{preset.Name}\"].Hotkey.Key");
             }
 
             if (config.Presets.Select(p => p.Id).Distinct(StringComparer.Ordinal).Count() != config.Presets.Count)
-                throw new JsonSerializationException("Duplicate preset IDs.");
+                throw new JsonSerializationException("存在重复的预设 ID。");
         }
 
 #pragma warning disable CS0612
@@ -457,15 +457,15 @@ public static class ConfigFactory
             hotkey.ModifierKeys.Any(m => string.IsNullOrWhiteSpace(m) ||
                 !Enum.TryParse(m, true, out ModifierKeys modifier) ||
                 !Enum.IsDefined(typeof(ModifierKeys), modifier)))
-            throw new JsonSerializationException("Invalid hotkey modifiers.");
+            throw new JsonSerializationException("无效的快捷键修饰键。");
 
         // Preserve empty legacy shortcut objects, but reject partial combinations.
         var hasKey = !string.IsNullOrWhiteSpace(hotkey.Key);
         if (hasKey != (hotkey.ModifierKeys.Count > 0))
-            throw new JsonSerializationException("Incomplete hotkey.");
+            throw new JsonSerializationException("快捷键不完整。");
 
         if (hasKey && !HotkeyMainKey.TryParse(hotkey.Key, out _))
-            throw new JsonSerializationException($"Invalid hotkey key at {location}: \"{hotkey.Key}\".");
+            throw new JsonSerializationException($"位置 {location} 处的快捷键按键无效：\"{hotkey.Key}\"。");
     }
     public static string? RecoverFromLoadFailure()
     {
@@ -669,7 +669,7 @@ public static class ConfigFactory
             ? callback.Method.Name
             : declaringType + "." + callback.Method.Name;
         var message =
-            $"Configuration callback failed during {stage} ({callbackName}): {exception}";
+            $"配置回调在 {stage} 阶段（{callbackName}）执行失败：{exception}";
 
         try
         {

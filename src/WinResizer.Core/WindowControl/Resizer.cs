@@ -473,7 +473,7 @@ public static class Resizer
         var nativePlacement = NativeMethods.WindowPlacement.Default;
         if (!GetWindowPlacement(hWnd, ref nativePlacement))
         {
-            throw new WinResizerException($"Cannot get window placement of {hWnd}");
+            throw new WinResizerException($"无法获取窗口 {hWnd} 的位置信息。");
         }
 
         var state = nativePlacement.ShowCmd switch

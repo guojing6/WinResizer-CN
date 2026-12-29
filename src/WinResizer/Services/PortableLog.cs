@@ -34,7 +34,7 @@ internal static class PortableLog
                     Directory.CreateDirectory(directory);
                 }
 
-                File.AppendAllText(_path, $"[{DateTime.Now}] Error: {message}{Environment.NewLine}");
+                File.AppendAllText(_path, $"[{DateTime.Now}] 错误：{message}{Environment.NewLine}");
                 var file = new FileInfo(_path);
                 if (file.Length <= MaximumSize)
                 {

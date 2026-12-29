@@ -100,12 +100,12 @@ public sealed partial class WinResizerRuntime
     private void RaiseThemePreferenceChanged()
     {
         try { ThemePreferenceChanged?.Invoke(this, EventArgs.Empty); }
-        catch (Exception exception) { _log($"ThemePreferenceChanged handler failed: {exception}"); }
+        catch (Exception exception) { _log($"ThemePreferenceChanged 事件处理程序失败：{exception}"); }
     }
 
     private void RaiseDwmFrameCompensationChanged()
     {
         try { DwmFrameCompensationChanged?.Invoke(this, EventArgs.Empty); }
-        catch (Exception exception) { _log($"DwmFrameCompensationChanged handler failed: {exception}"); }
+        catch (Exception exception) { _log($"DwmFrameCompensationChanged 事件处理程序失败：{exception}"); }
     }
 }

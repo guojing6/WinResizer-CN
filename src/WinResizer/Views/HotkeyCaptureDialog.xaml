@@ -24,7 +24,7 @@
                FontWeight="SemiBold"
                Margin="0,0,0,8" />
     <TextBlock Grid.Row="1"
-               Text="Press the desired modifier and key combination."
+               Text="请按下所需的修饰键与按键组合。"
                Margin="0,0,0,12" />
     <Border Grid.Row="2"
             Padding="12"
@@ -33,7 +33,7 @@
             BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
             Background="{DynamicResource ControlFillColorDefaultBrush}">
       <TextBlock x:Name="CurrentKeyText"
-                 Text="Waiting for input…"
+                 Text="等待输入…"
                  FontSize="18"
                  FontWeight="SemiBold"
                  HorizontalAlignment="Center"
@@ -41,11 +41,11 @@
     </Border>
     <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
       <ui:Button x:Name="ClearButton"
-                 Content="Clear"
+                 Content="清除"
                  Visibility="Collapsed"
                  Style="{StaticResource ToolbarButtonLayoutStyle}"
                  Click="Clear_Click" />
-      <ui:Button Content="Cancel"
+      <ui:Button Content="取消"
                  IsCancel="True"
                  Style="{StaticResource ToolbarButtonLayoutStyle}"
                  Margin="0" />

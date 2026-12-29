@@ -30,7 +30,7 @@ internal sealed class CaptureWindowViewModel : INotifyPropertyChanged
     {
         _source = source ?? throw new ArgumentNullException(nameof(source));
         Windows = new ObservableCollection<CaptureWindowItem>(source.GetWindows());
-        _status = Windows.Count == 0 ? "No user windows are available for Capture." : "Select a window to preview its geometry.";
+        _status = Windows.Count == 0 ? "没有可捕获的用户窗口。" : "选择一个窗口以预览其位置和大小。";
     }
 
     public event PropertyChangedEventHandler? PropertyChanged;
@@ -69,11 +69,11 @@ internal sealed class CaptureWindowViewModel : INotifyPropertyChanged
         current = null;
         _preview = null;
         var success = _selectedWindow != null && _source.TryCapture(_selectedWindow, out geometry, out current, out _status);
-        if (_selectedWindow is null) _status = "Select a window to preview its geometry.";
+        if (_selectedWindow is null) _status = "选择一个窗口以预览其位置和大小。";
         if (success)
         {
             _preview = geometry;
-            _status = "Normal and snapped windows are supported. Minimized and maximized windows must be restored first.";
+            _status = "支持普通窗口和贴靠窗口。最小化和最大化的窗口需要先还原。";
         }
 
         foreach (var property in new[] { nameof(Top), nameof(Left), nameof(Width), nameof(Height), nameof(Status), nameof(CanCapture) })

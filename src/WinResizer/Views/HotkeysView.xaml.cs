@@ -36,7 +36,7 @@ public partial class HotkeysView : UserControl
 
         if (dialog.Result == HotkeyCaptureResult.Clear)
         {
-            RunOperation(() => { ViewModel.SetHotkey(row, null); return true; }, "Hotkey could not be cleared.");
+            RunOperation(() => { ViewModel.SetHotkey(row, null); return true; }, "无法清除快捷键。");
             return;
         }
         if (dialog.Result != HotkeyCaptureResult.Set || dialog.ResultHotkey is not { } hotkey) return;
@@ -47,7 +47,7 @@ public partial class HotkeysView : UserControl
                 ViewModel.SetHotkey(row, hotkey);
                 return true;
             },
-            "Hotkey could not be changed.");
+            "无法更改快捷键。");
     }
 
     private static HotkeyRowViewModel? GetRow(object sender) =>
@@ -56,7 +56,7 @@ public partial class HotkeysView : UserControl
     private void Option_Click(object sender, RoutedEventArgs e)
     {
         if (sender is CheckBox { Tag: ProfileOption option } check && ViewModel is { } model)
-            RunOperation(() => { model.SetProfileOption(option, check.IsChecked == true); return true; }, "Option could not be changed.");
+            RunOperation(() => { model.SetProfileOption(option, check.IsChecked == true); return true; }, "无法更改选项。");
     }
 
     private bool RunOperation(Func<bool> operation, string failureMessage)
@@ -103,9 +103,9 @@ public partial class HotkeysView : UserControl
         }
         catch (IOException exception)
         {
-            PortableLog.Append($"Hotkey operation failed: {exception}");
+            PortableLog.Append($"快捷键操作失败：{exception}");
             ViewModel.Refresh();
-            ShowError(failureMessage + " The portable configuration could not be saved.");
+            ShowError(failureMessage + "无法保存便携配置。");
             return false;
         }
     }

@@ -76,7 +76,7 @@ public sealed partial class WinResizerRuntime : IDisposable
 
         if (string.IsNullOrWhiteSpace(ConfigFactory.ConfigPath) || ConfigFactory.Profiles.Current is null)
         {
-            throw new InvalidOperationException("Portable configuration must be loaded before the runtime starts.");
+            throw new InvalidOperationException("启动运行时之前必须先加载便携配置。");
         }
 
         try
@@ -151,7 +151,7 @@ public sealed partial class WinResizerRuntime : IDisposable
         var preset = new WindowPreset
         {
             Name = string.IsNullOrWhiteSpace(name)
-                ? $"Preset {profile.Presets.Count + 1}"
+                ? $"预设 {profile.Presets.Count + 1}"
                 : name!,
             Enabled = true,
             X = x,
@@ -306,7 +306,7 @@ public sealed partial class WinResizerRuntime : IDisposable
         var candidate = CloneHotkey(hotkey);
         if (candidate is not null && !candidate.IsValid())
         {
-            throw new HotkeyNotValidException("A hotkey must contain at least one modifier and one key.");
+            throw new HotkeyNotValidException("快捷键必须至少包含一个修饰键和一个按键。");
         }
 
         HotkeyAssignmentPolicy.Validate(candidate);
@@ -432,7 +432,7 @@ public sealed partial class WinResizerRuntime : IDisposable
         ThrowIfNotRunning();
         if (!Enum.IsDefined(typeof(HotkeysType), type))
         {
-            throw new ArgumentOutOfRangeException(nameof(type), type, "The hotkey action is not supported.");
+            throw new ArgumentOutOfRangeException(nameof(type), type, "不支持此快捷键操作。");
         }
 
         if (hotkey is null)
@@ -443,7 +443,7 @@ public sealed partial class WinResizerRuntime : IDisposable
 
         if (hotkey.ModifierKeys is null || !hotkey.IsValid())
         {
-            throw new HotkeyNotValidException("A hotkey must contain at least one modifier and one key.");
+            throw new HotkeyNotValidException("快捷键必须至少包含一个修饰键和一个按键。");
         }
 
         HotkeyAssignmentPolicy.Validate(hotkey);
@@ -459,7 +459,7 @@ public sealed partial class WinResizerRuntime : IDisposable
         if (conflict is not null)
         {
             throw new InvalidOperationException(
-                $"Hotkey {hotkey.ToKeysString()} is already used by {conflict}.");
+                $"快捷键 {hotkey.ToKeysString()} 已被 {conflict} 使用。");
         }
 
         var previousHotkey = CloneHotkey(currentHotkey);
@@ -542,7 +542,7 @@ public sealed partial class WinResizerRuntime : IDisposable
         ThrowIfNotRunning();
         if (string.IsNullOrWhiteSpace(profileName))
         {
-            throw new ArgumentException("Profile name cannot be empty.", nameof(profileName));
+            throw new ArgumentException("配置方案名称不能为空。", nameof(profileName));
         }
 
         var profile = ConfigFactory.ProfileAdd(profileName.Trim());
@@ -554,7 +554,7 @@ public sealed partial class WinResizerRuntime : IDisposable
         ThrowIfNotRunning();
         if (string.IsNullOrWhiteSpace(profileName))
         {
-            throw new ArgumentException("Profile name cannot be empty.", nameof(profileName));
+            throw new ArgumentException("配置方案名称不能为空。", nameof(profileName));
         }
 
         if (!ConfigFactory.Profiles.Configs.Any(profile =>
@@ -627,8 +627,8 @@ public sealed partial class WinResizerRuntime : IDisposable
         if (changed && config.NotifyOnSaved)
         {
             Notify(
-                "Config Saved",
-                $"Process <{processName}> saved!",
+                "配置已保存",
+                $"已保存进程 <{processName}>！",
                 RuntimeNotificationLevel.Success,
                 true);
         }
@@ -685,7 +685,7 @@ public sealed partial class WinResizerRuntime : IDisposable
 
         if (config.NotifyOnSaved)
         {
-            Notify("Config Saved", "Current processes saved.", RuntimeNotificationLevel.Success, true);
+            Notify("配置已保存", "已保存当前所有进程。", RuntimeNotificationLevel.Success, true);
         }
     }
 
@@ -791,8 +791,8 @@ public sealed partial class WinResizerRuntime : IDisposable
         RaisePresetsChanged();
         RaiseProcessesChanged();
         Notify(
-            "Config Reloaded",
-            $"Profile switched to <{ConfigFactory.Current.ProfileName}>.",
+            "配置已重新加载",
+            $"已切换到配置方案 <{ConfigFactory.Current.ProfileName}>。",
             RuntimeNotificationLevel.Success);
     }
 
@@ -909,9 +909,9 @@ public sealed partial class WinResizerRuntime : IDisposable
             }
             catch (Exception exception)
             {
-                var error = $"Register preset hotkey {preset.Hotkey.ToKeysString()} failed.";
-                _log($"{error}: {exception}");
-                Notify("Hotkey Registration Failed", error, RuntimeNotificationLevel.Error);
+                var error = $"注册预设快捷键 {preset.Hotkey.ToKeysString()} 失败。";
+                _log($"{error} {exception}");
+                Notify("快捷键注册失败", error, RuntimeNotificationLevel.Error);
             }
         }
     }
@@ -940,7 +940,7 @@ public sealed partial class WinResizerRuntime : IDisposable
         if (conflict is not null)
         {
             throw new InvalidOperationException(
-                $"Hotkey {hotkey.ToKeysString()} is already used by {conflict}.");
+                $"快捷键 {hotkey.ToKeysString()} 已被 {conflict} 使用。");
         }
     }
 
@@ -954,7 +954,7 @@ public sealed partial class WinResizerRuntime : IDisposable
 
         if (!hotkeys.IsValid())
         {
-            Notify("Invalid Hotkey", $"{type} window hotkeys not valid.", RuntimeNotificationLevel.Warning);
+            Notify("无效的快捷键", $"“{GetHotkeyActionDisplayName(type)}”的快捷键无效。", RuntimeNotificationLevel.Warning);
         }
 
         try
@@ -964,9 +964,9 @@ public sealed partial class WinResizerRuntime : IDisposable
         }
         catch (Exception exception)
         {
-            var error = $"Register hotkey {hotkeys.ToKeysString()} failed.";
-            _log($"{error}: {exception}");
-            Notify("Hotkey Registration Failed", error, RuntimeNotificationLevel.Error);
+            var error = $"注册快捷键 {hotkeys.ToKeysString()} 失败。";
+            _log($"{error} {exception}");
+            Notify("快捷键注册失败", error, RuntimeNotificationLevel.Error);
         }
     }
 
@@ -1017,10 +1017,10 @@ public sealed partial class WinResizerRuntime : IDisposable
         }
         catch (Exception exception)
         {
-            _log($"Hotkey action failed: {exception}");
+            _log($"快捷键操作失败：{exception}");
             Notify(
-                "An Error Occurred",
-                "An error occurred. Check the log file for more details.",
+                "发生错误",
+                "发生错误。详情请查看日志文件。",
                 RuntimeNotificationLevel.Error);
         }
     }
@@ -1044,16 +1044,16 @@ public sealed partial class WinResizerRuntime : IDisposable
     private void OnConfigNoMatch(string processName, string windowTitle)
     {
         Notify(
-            "No Operations Available",
-            $"No saved settings for <{processName} :: {windowTitle}>.",
+            "没有可执行的操作",
+            $"没有 <{processName} :: {windowTitle}> 的已保存设置。",
             RuntimeNotificationLevel.Info);
     }
 
     private void OnGetProcessFailed(Process process, Exception exception)
     {
-        var message = $"Unable to resize process <{process.ProcessName}>, elevated privileges may be required.";
-        _log($"{message}\nException: {exception}");
-        Notify("Operation Failed", message, RuntimeNotificationLevel.Warning);
+        var message = $"无法调整进程 <{process.ProcessName}> 的窗口，可能需要管理员权限。";
+        _log($"{message}\n异常：{exception}");
+        Notify("操作失败", message, RuntimeNotificationLevel.Warning);
     }
 
     private void RaiseProfilesChanged()
@@ -1064,7 +1064,7 @@ public sealed partial class WinResizerRuntime : IDisposable
         }
         catch (Exception exception)
         {
-            _log($"ProfilesChanged handler failed: {exception}");
+            _log($"ProfilesChanged 事件处理程序失败：{exception}");
         }
     }
 
@@ -1076,7 +1076,7 @@ public sealed partial class WinResizerRuntime : IDisposable
         }
         catch (Exception exception)
         {
-            _log($"HotkeysChanged handler failed: {exception}");
+            _log($"HotkeysChanged 事件处理程序失败：{exception}");
         }
     }
 
@@ -1088,7 +1088,7 @@ public sealed partial class WinResizerRuntime : IDisposable
         }
         catch (Exception exception)
         {
-            _log($"ProfileOptionsChanged handler failed: {exception}");
+            _log($"ProfileOptionsChanged 事件处理程序失败：{exception}");
         }
     }
 
@@ -1100,7 +1100,7 @@ public sealed partial class WinResizerRuntime : IDisposable
         }
         catch (Exception exception)
         {
-            _log($"PresetsChanged handler failed: {exception}");
+            _log($"PresetsChanged 事件处理程序失败：{exception}");
         }
     }
 
@@ -1108,12 +1108,12 @@ public sealed partial class WinResizerRuntime : IDisposable
     {
         if (string.IsNullOrWhiteSpace(profileId))
         {
-            throw new ArgumentException("A profile ID is required.", nameof(profileId));
+            throw new ArgumentException("必须提供配置方案 ID。", nameof(profileId));
         }
 
         return ConfigFactory.Profiles.Configs.FirstOrDefault(profile =>
                    profile.ProfileId.Equals(profileId, StringComparison.Ordinal))
-               ?? throw new ArgumentException("The profile was not found.", nameof(profileId));
+               ?? throw new ArgumentException("未找到该配置方案。", nameof(profileId));
     }
 
     private static WindowPreset GetRequiredPreset(
@@ -1124,12 +1124,12 @@ public sealed partial class WinResizerRuntime : IDisposable
         profile = GetRequiredProfile(profileId);
         if (string.IsNullOrWhiteSpace(presetId))
         {
-            throw new ArgumentException("A preset ID is required.", nameof(presetId));
+            throw new ArgumentException("必须提供预设 ID。", nameof(presetId));
         }
 
         return profile.Presets.FirstOrDefault(preset =>
                    preset.Id.Equals(presetId, StringComparison.Ordinal))
-               ?? throw new ArgumentException("The preset was not found.", nameof(presetId));
+               ?? throw new ArgumentException("未找到该预设。", nameof(presetId));
     }
 
     private static bool IsCurrentProfile(Config profile) =>
@@ -1214,6 +1214,16 @@ public sealed partial class WinResizerRuntime : IDisposable
     private static bool HotkeysEqual(Hotkeys? left, Hotkeys? right) =>
         left is null ? right is null : right is not null && left.Equals(right);
 
+    private static string GetHotkeyActionDisplayName(HotkeysType type) =>
+        type switch
+        {
+            HotkeysType.Save => "保存当前窗口",
+            HotkeysType.Restore => "还原当前窗口",
+            HotkeysType.SaveAll => "保存所有窗口",
+            HotkeysType.RestoreAll => "还原所有窗口",
+            _ => type.ToString(),
+        };
+
     private static Hotkeys? CloneHotkey(Hotkeys? hotkey)
     {
         if (hotkey is null)
@@ -1244,7 +1254,7 @@ public sealed partial class WinResizerRuntime : IDisposable
         }
         catch (Exception exception)
         {
-            _log($"Runtime notification handler failed: {exception}");
+            _log($"运行时通知处理程序失败：{exception}");
         }
     }
 
@@ -1252,7 +1262,7 @@ public sealed partial class WinResizerRuntime : IDisposable
     {
         if (!IsStarted)
         {
-            throw new InvalidOperationException("The WinResizer runtime is not running.");
+            throw new InvalidOperationException("WinResizer 运行时未运行。");
         }
     }
 }

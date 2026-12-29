@@ -583,7 +583,7 @@ internal static class Program
             {
                 try
                 {
-                    Descendants(modal).OfType<Button>().Single(button => Equals(button.Content, "Capture"))
+                Descendants(modal).OfType<Button>().Single(button => Equals(button.Content, "捕获"))
                         .RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
                     if (reject)
                         Assert(modal.Result == null && ((CaptureWindowViewModel)modal.DataContext).Status == finalSource.Error,
@@ -648,7 +648,7 @@ internal static class Program
             {
                 host.Show(); DrainCaptureDispatcher(); host.UpdateLayout();
                 var grid = (DataGrid)view.FindName("ProcessesGrid");
-                Assert(Descendants(view).OfType<Button>().Any(button => Equals(button.Content, "Capture Window")),
+            Assert(Descendants(view).OfType<Button>().Any(button => Equals(button.Content, "捕获窗口")),
                     "Processes Capture Window button is missing.");
                 var collection = System.Windows.Data.CollectionViewSource.GetDefaultView(model.Processes);
                 collection.SortDescriptions.Add(new System.ComponentModel.SortDescription("Title", System.ComponentModel.ListSortDirection.Descending));
@@ -698,7 +698,7 @@ internal static class Program
                 runtime.SwitchProfile(otherProfile.ProfileId);
                 before = saves;
                 try { model.AddCapturedProcess(context, capture!); throw new Exception("Profile switch capture accepted"); }
-                catch (InvalidOperationException error) { Assert(error.Message.Contains("profiles changed"), "Profile change was not explained."); }
+            catch (InvalidOperationException error) { Assert(error.Message.Contains("配置方案已发生变化"), "Profile change was not explained."); }
                 Assert(saves == before && runtime.GetProcesses(otherProfile.ProfileId).Count == 0, "Capture mutated the newly active profile.");
                 runtime.SwitchProfile(profile.ProfileId);
                 before = saves;

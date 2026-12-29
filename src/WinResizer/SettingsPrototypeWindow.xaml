@@ -35,17 +35,17 @@
       <TabControl x:Name="SettingsTabs"
                   SelectionChanged="SettingsTabs_SelectionChanged"
                   Style="{StaticResource PrototypeTabControlStyle}">
-        <TabItem Header="Hotkeys" Style="{StaticResource PrototypeTabItemStyle}"><views:HotkeysView x:Name="HotkeysPage" /></TabItem>
-        <TabItem Header="Presets" Style="{StaticResource PrototypeTabItemStyle}"><views:PresetsView x:Name="PresetsPage" /></TabItem>
-        <TabItem Header="Processes" Style="{StaticResource PrototypeTabItemStyle}"><views:ProcessesView x:Name="ProcessesPage" /></TabItem>
-        <TabItem Header="Ignored" Style="{StaticResource PrototypeTabItemStyle}"><views:IgnoredWindowsView x:Name="IgnoredWindowsPage" /></TabItem>
-        <TabItem Header="Profiles" Style="{StaticResource PrototypeTabItemStyle}"><views:ProfilesView x:Name="ProfilesPage" /></TabItem>
-        <TabItem Header="Settings" Style="{StaticResource PrototypeTabItemStyle}"><views:SettingsView x:Name="SettingsPage" /></TabItem>
-        <TabItem Header="About" Style="{StaticResource PrototypeTabItemStyle}"><views:AboutView /></TabItem>
+        <TabItem Header="快捷键" Style="{StaticResource PrototypeTabItemStyle}"><views:HotkeysView x:Name="HotkeysPage" /></TabItem>
+        <TabItem Header="预设" Style="{StaticResource PrototypeTabItemStyle}"><views:PresetsView x:Name="PresetsPage" /></TabItem>
+        <TabItem Header="进程" Style="{StaticResource PrototypeTabItemStyle}"><views:ProcessesView x:Name="ProcessesPage" /></TabItem>
+        <TabItem Header="忽略窗口" Style="{StaticResource PrototypeTabItemStyle}"><views:IgnoredWindowsView x:Name="IgnoredWindowsPage" /></TabItem>
+        <TabItem Header="配置方案" Style="{StaticResource PrototypeTabItemStyle}"><views:ProfilesView x:Name="ProfilesPage" /></TabItem>
+        <TabItem Header="设置" Style="{StaticResource PrototypeTabItemStyle}"><views:SettingsView x:Name="SettingsPage" /></TabItem>
+        <TabItem Header="关于" Style="{StaticResource PrototypeTabItemStyle}"><views:AboutView /></TabItem>
       </TabControl>
     </Grid>
     <Border Grid.Row="2" MaxWidth="1360" HorizontalAlignment="Stretch" Style="{StaticResource StatusBarStyle}">
-      <TextBlock x:Name="DpiStatusText" Text="DPI: detecting…" />
+      <TextBlock x:Name="DpiStatusText" Text="DPI: 检测中…" />
     </Border>
   </Grid>
 </ui:FluentWindow>

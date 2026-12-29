@@ -307,7 +307,7 @@ internal static class Program
             DrainDispatcher();
             var grid = profilesView.FindName("ProfilesGrid") as DataGrid
                 ?? throw new InvalidOperationException("Profiles DataGrid was not created.");
-            var activeColumn = grid.Columns.SingleOrDefault(column => Equals(column.Header, "Active"))
+            var activeColumn = grid.Columns.SingleOrDefault(column => Equals(column.Header, "当前"))
                 ?? throw new InvalidOperationException("Active column was not created.");
             Assert(grid.Columns.All(column => !Equals(column.Header, "Switch")),
                 "Profiles UI still contains a Switch column.");
@@ -336,7 +336,7 @@ internal static class Program
             Assert(profileEventCount() == eventsBeforeActiveClick,
                 "Clicking an already active profile invoked the switch operation.");
 
-            var nameColumn = grid.Columns.SingleOrDefault(column => Equals(column.Header, "Name"))
+            var nameColumn = grid.Columns.SingleOrDefault(column => Equals(column.Header, "名称"))
                 ?? throw new InvalidOperationException("Profile name column was not created.");
             var nameCellContent = nameColumn.GetCellContent(rowB)
                 ?? throw new InvalidOperationException("Profile name cell was not created.");
@@ -386,7 +386,7 @@ internal static class Program
             void EditName(ProfileRowViewModel row, string name)
             {
                 editor = null;
-                var nameColumn = grid.Columns.Single(item => Equals(item.Header, "Name"));
+            var nameColumn = grid.Columns.Single(item => Equals(item.Header, "名称"));
                 grid.ScrollIntoView(row, nameColumn);
                 grid.SelectedItem = row;
                 grid.CurrentCell = new DataGridCellInfo(row, nameColumn);

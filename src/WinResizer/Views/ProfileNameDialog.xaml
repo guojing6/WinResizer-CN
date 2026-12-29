@@ -24,10 +24,10 @@
              Padding="6,4"
              VerticalContentAlignment="Center" />
     <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
-      <ui:Button Content="Cancel"
+      <ui:Button Content="取消"
                  IsCancel="True"
                  Style="{StaticResource ToolbarButtonLayoutStyle}" />
-      <ui:Button Content="OK"
+      <ui:Button Content="确定"
                  Appearance="Primary"
                  IsDefault="True"
                  Margin="0"

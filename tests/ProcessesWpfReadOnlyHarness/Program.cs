@@ -249,7 +249,7 @@ internal static class Program
             void Edit(string header, string text, bool commitRow = true, bool cancel = false)
             {
                 editor = null;
-                var column = grid.Columns.Single(item => Equals(item.Header, header));
+                var column = grid.Columns.Single(item => Equals(item.SortMemberPath, header));
                 grid.ScrollIntoView(row, column);
                 grid.CurrentCell = new DataGridCellInfo(row, column);
                 grid.UpdateLayout();
@@ -290,7 +290,7 @@ internal static class Program
                 "Single-field editing changed unrelated/hidden fields.");
             Assert(ConfigFactory.Current.WindowSizes.SequenceEqual(backendOrder), "Editing/sorting changed backend order.");
 
-            var autoColumn = grid.Columns.Single(item => Equals(item.Header, "Auto"));
+            var autoColumn = grid.Columns.Single(item => Equals(item.Header, "自动"));
             grid.ScrollIntoView(row, autoColumn);
             grid.UpdateLayout();
             foreach (var enabled in new[] { false, true })
@@ -433,7 +433,7 @@ internal static class Program
 
         // Leave a real DataGrid transaction open: Add must finish it before reconciling the list.
         var editingRow = viewModel.Processes.First();
-        var titleColumn = grid.Columns.Single(column => Equals(column.Header, "Title"));
+            var titleColumn = grid.Columns.Single(column => Equals(column.Header, "标题"));
         grid.ScrollIntoView(editingRow, titleColumn);
         grid.CurrentCell = new DataGridCellInfo(editingRow, titleColumn);
         grid.UpdateLayout();

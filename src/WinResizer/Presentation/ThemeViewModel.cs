@@ -34,7 +34,7 @@ public sealed class ThemeViewModel : INotifyPropertyChanged, IDisposable
         if (IsRefreshing || theme == SelectedTheme) return;
         if (!Enum.TryParse<ThemePreference>(theme, out var preference) ||
             !Enum.IsDefined(typeof(ThemePreference), preference))
-            throw new ArgumentException("Unknown theme.", nameof(theme));
+            throw new ArgumentException("未知的主题。", nameof(theme));
         try { _runtime.SetThemePreference(preference); }
         finally { Refresh(); }
     }

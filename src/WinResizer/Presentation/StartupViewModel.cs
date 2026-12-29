@@ -24,7 +24,7 @@ public sealed class StartupViewModel : INotifyPropertyChanged
         catch (Exception exception)
         {
             IsAvailable = false;
-            ErrorMessage = "Could not read Windows startup settings. " + exception.Message;
+            ErrorMessage = "无法读取 Windows 启动设置。" + exception.Message;
             throw;
         }
         finally { Notify(); }

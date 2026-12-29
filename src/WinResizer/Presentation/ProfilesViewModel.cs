@@ -132,7 +132,7 @@ public sealed class ProfileRowViewModel : INotifyPropertyChanged
     public ProfileRowViewModel(string profileId)
     {
         ProfileId = string.IsNullOrWhiteSpace(profileId)
-            ? throw new ArgumentException("A profile ID is required.", nameof(profileId))
+            ? throw new ArgumentException("必须提供配置方案 ID。", nameof(profileId))
             : profileId;
     }
 
